@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "repo": "NIDAP-Community/SCWorkflow",
-  "tag": "test-fixtures-v1",
-  "asset": "SCWorkflow-test-fixtures-v1.tar.gz",
-  "bytes": 502623714,
-  "sha256": "6d3df80ab7349db92c0c20581c1778f23c8389274977fc13cd0da739beb5f846",
+  "tag": "test-fixtures-v2",
+  "asset": "SCWorkflow-test-fixtures-v2.tar.gz",
+  "bytes": 593339824,
+  "sha256": "3b32ffd7c935903606996263e7a8c3c9c85557d1a851ec8dfc8a9ab4e2213384",
   "files": [
     {
       "path": "BRCA/BRCA_Combine_and_Renormalize_SO_downsample.rds",
@@ -210,6 +210,16 @@
       "path": "PBMC_Single/PBMC_Single_metadata.txt",
       "bytes": 77,
       "sha256": "d82b6aaa4e92263bafede1b5e527a49d2ffcf67139a2bc546da81465805b479f"
+    },
+    {
+      "path": "references/celldex-reference-provenance.json",
+      "bytes": 9867,
+      "sha256": "7d29699f210ea1a1f95081e9157a1434640a7efd9c303011a0faa32bf2ab03e0"
+    },
+    {
+      "path": "references/celldex-references.rds",
+      "bytes": 90698772,
+      "sha256": "bc0e577f5156707cd6e7a3be3c6f11078f999ab835339920c6da8d0d51dbecf5"
     },
     {
       "path": "TEC/h5files/5_ABSC_E13_5_TEC_filtered_gene_bc_matrices_h5.h5",

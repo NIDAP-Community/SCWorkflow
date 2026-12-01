@@ -1,5 +1,16 @@
 #This helper script will return parameters for each test dependent on the input:
 
+getACTReferences <- local({
+    references <- NULL
+    function() {
+        if (is.null(references)) {
+            references <<- readRDS(test_path("fixtures", "references",
+                                                                         "celldex-references.rds"))
+        }
+        references
+    }
+})
+
 getParamACT <- function(data){
 
   if(data == "TEC"){
@@ -24,5 +35,7 @@ getParamACT <- function(data){
       use.clusters = "seurat_clusters"
   }
  
-  return(list("object" = object, "species" = species, "use.clusters" = use.clusters))  
+    return(list("object" = object, "species" = species,
+                            "use.clusters" = use.clusters,
+                            "local.celldex" = getACTReferences()))
 }

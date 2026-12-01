@@ -82,10 +82,15 @@ devtools::test(filter = "Process_Raw_Data")
 
 All files from `tests/testthat/fixtures/`, including previously untracked RDS
 and metadata files, are hosted in the versioned
-[test-fixtures-v1 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v1).
+[test-fixtures-v2 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v2).
 They are not tracked by Git or included in package source archives.
 `tests/fixture-bundle.json` pins the release tag, asset name, archive size and
 SHA-256, and the relative path, size, and SHA-256 of every fixture file.
+
+Annotation test parameters load `fixtures/references/celldex-references.rds`
+once per process and pass its ordered HPCA, BlueprintEncode, MouseRNAseq, and
+ImmGen references through `local.celldex`. The adjacent provenance JSON records
+the frozen package versions, reference sources, matrix hashes, and label hashes.
 
 Normal testthat runs restore missing fixtures automatically through
 `helper-00-fixtures.R`. This applies to `devtools::test()`, individual
@@ -125,8 +130,8 @@ Fixture versions are independent of package releases. To change the data:
 
 1. Prepare and validate the intended local fixture files on a task branch.
 2. Run `.github/scripts/bundle-test-fixtures.R` with `Rscript`, an output
-  directory outside the package repository, and a new tag such as
-  `test-fixtures-v2`. It includes every fixture file, including ignored files,
+  directory outside the package repository, and an unused `test-fixtures-vN`
+  tag. It includes every fixture file, including ignored files,
   and generates an archive, `fixture-bundle.json`, and `SHA256SUMS` externally.
 3. Publish those three assets as a data-only GitHub release at an already
   published commit, without making it the latest package release. Do not
