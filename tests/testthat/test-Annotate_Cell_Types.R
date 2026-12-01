@@ -174,3 +174,34 @@ test_that("Annotate_Cell_Types run with normal parameters - BRCA Data", {
   expected.elements = c("object", "plots")
   expect_setequal(names(output), expected.elements)
 })
+
+test_that("annotation parameters reuse ordered local reference fixtures", {
+  references <- list(HPCA = "hpca", BlueprintEncode = "blueprint",
+                     MouseRNAseq = "mouse", ImmGen = "immgen")
+  reads <- 0L
+  helper_environment <- new.env(parent = baseenv())
+  helper_environment$test_path <- file.path
+  helper_environment$selectCRObject <- identity
+  helper_environment$readRDS <- function(path) {
+    expect_identical(path, file.path("fixtures", "references",
+                                     "celldex-references.rds"))
+    reads <<- reads + 1L
+    references
+  }
+  sys.source(test_path("helper-Annotate_Cell_Types.R"),
+             envir = helper_environment)
+
+  datasets <- c(TEC = "Mouse", Chariou = "Mouse", NSCLC_Single = "Human",
+                "nsclc-multi" = "Human", BRCA = "Human")
+  for (dataset in names(datasets)) {
+    parameters <- helper_environment$getParamACT(dataset)
+    expect_named(parameters, c("object", "species", "use.clusters",
+                               "local.celldex"))
+    expect_identical(parameters$object, dataset)
+    expect_identical(parameters$species, datasets[[dataset]])
+    expect_identical(parameters$use.clusters,
+                     if (dataset == "NSCLC_Single") NULL else "seurat_clusters")
+    expect_identical(parameters$local.celldex, references)
+  }
+  expect_identical(reads, 1L)
+})
