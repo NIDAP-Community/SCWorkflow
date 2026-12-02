@@ -9,7 +9,7 @@
 ## Fixes
 
 * Resolve package namespace conflicts and correct Seurat cell-cycle data references (#107).
-* Use species-adjusted cell-cycle genes when scoring cells in `processRawData()`.
+* Use species-adjusted cell-cycle genes when scoring cells in `processRawData()` (#115).
 
 ## compareCellPopulations
 
