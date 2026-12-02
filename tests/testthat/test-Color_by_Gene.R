@@ -8,7 +8,7 @@ test_that("Color by Gene using TEC (Mouse) dataset with normal parameters", {
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "TEC_colbygeneplot_Gapdh.png")
+  expect_snapshot_file("output/TEC_colbygeneplot_Gapdh.png", "TEC_colbygeneplot_Gapdh.png")
   
   ggsave(
     "output/TEC_colbygeneplot_Il2ra.png",
@@ -16,7 +16,7 @@ test_that("Color by Gene using TEC (Mouse) dataset with normal parameters", {
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "TEC_colbygeneplot_Il2ra.png")
+  expect_snapshot_file("output/TEC_colbygeneplot_Il2ra.png", "TEC_colbygeneplot_Il2ra.png")
   
   expect_type(output, "list")
   expected.elements <- c("data", "plots")
@@ -33,7 +33,7 @@ test_that("Color by Gene using Chariou (Mouse) dataset", {
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "Chariou_colbygeneplot_Gapdh.png")
+  expect_snapshot_file("output/Chariou_colbygeneplot_Gapdh.png", "Chariou_colbygeneplot_Gapdh.png")
   
   expect_type(output, "list")
   expected.elements <- c("data", "plots")
@@ -51,7 +51,7 @@ test_that("Color by Gene using BRCA (Human) dataset", {
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "BRCA_colbygeneplot_PARP8.png")
+  expect_snapshot_file("output/BRCA_colbygeneplot_PARP8.png", "BRCA_colbygeneplot_PARP8.png")
   
   expect_type(output, "list")
   expected.elements <- c("data", "plots")
@@ -69,7 +69,7 @@ test_that("Test Annotate Cell Types using NSCLCmulti (Human) dataset", {
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "NSCLCmulti_colbygeneplot_AMER2.png")
+  expect_snapshot_file("output/NSCLCmulti_colbygeneplot_AMER2.png", "NSCLCmulti_colbygeneplot_AMER2.png")
 
   ggsave(
     "output/NSCLCmulti_colbygeneplot_CD9.png",
@@ -77,7 +77,7 @@ test_that("Test Annotate Cell Types using NSCLCmulti (Human) dataset", {
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "NSCLCmulti_colbygeneplot_CD9.png")
+  expect_snapshot_file("output/NSCLCmulti_colbygeneplot_CD9.png", "NSCLCmulti_colbygeneplot_CD9.png")
   
   ggsave(
     "output/NSCLCmulti_colbygeneplot_CEBPD.png",
@@ -85,7 +85,7 @@ test_that("Test Annotate Cell Types using NSCLCmulti (Human) dataset", {
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "NSCLCmulti_colbygeneplot_CEBPD.png")
+  expect_snapshot_file("output/NSCLCmulti_colbygeneplot_CEBPD.png", "NSCLCmulti_colbygeneplot_CEBPD.png")
   
   expect_type(output, "list")
   expected.elements <- c("data", "plots")
@@ -94,17 +94,17 @@ test_that("Test Annotate Cell Types using NSCLCmulti (Human) dataset", {
 
 
 
-test_that("Test Annotate Cell Types using PBMCsingle (Human) dataset", {
-  pbmc.single.data <- getParamCBG("pbmc-single")
-  output <- do.call(colorByGene, pbmc.single.data)
+test_that("Test Annotate Cell Types using NSCLC_Single (Human) dataset", {
+  NSCLC_Single.data <- getParamCBG("NSCLC_Single")
+  output <- do.call(colorByGene, NSCLC_Single.data)
   
   ggsave(
-    "output/PBMCsingle_colbygeneplot_MYC.png",
+    "output/NSCLC_Single_colbygeneplot_MYC.png",
     output$plots[[1]],
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "PBMCsingle_colbygeneplot_MYC.png")
+  expect_snapshot_file("output/NSCLC_Single_colbygeneplot_MYC.png", "NSCLC_Single_colbygeneplot_MYC.png")
   
   expect_type(output, "list")
   expected.elements <- c("data", "plots")
@@ -124,7 +124,7 @@ test_that("Color by Gene using TEC (Mouse) dataset, TSNE", {
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "TEC_colbygeneplot_Gapdh.tsne.png")
+  expect_snapshot_file("output/TEC_colbygeneplot_Gapdh.tsne.png", "TEC_colbygeneplot_Gapdh.tsne.png")
   
   ggsave(
     "output/TEC_colbygeneplot_Il2ra.tsne.png",
@@ -132,7 +132,7 @@ test_that("Color by Gene using TEC (Mouse) dataset, TSNE", {
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "TEC_colbygeneplot_Il2ra.tsne.png")
+  expect_snapshot_file("output/TEC_colbygeneplot_Il2ra.tsne.png", "TEC_colbygeneplot_Il2ra.tsne.png")
   
   expect_type(output, "list")
   expected.elements <- c("data", "plots")
@@ -147,20 +147,20 @@ test_that("Color by Gene using TEC (Mouse) dataset, Blue color", {
   output <- do.call(colorByGene, tec.data)
   
   ggsave(
-    "output/TEC_colbygeneplot_Gapdh.tsne.png",
+    "output/TEC_colbygeneplot_Gapdh.blue.png",
     output$plots[[1]],
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "TEC_colbygeneplot_Gapdh.blue.png")
+  expect_snapshot_file("output/TEC_colbygeneplot_Gapdh.blue.png", "TEC_colbygeneplot_Gapdh.blue.png")
   
   ggsave(
-    "output/TEC_colbygeneplot_Il2ra.tsne.png",
+    "output/TEC_colbygeneplot_Il2ra.blue.png",
     output$plots[[2]],
     width = 10,
     height = 10
   )
-  expect_snapshot_file("output", "TEC_colbygeneplot_Il2ra.blue.png")
+  expect_snapshot_file("output/TEC_colbygeneplot_Il2ra.blue.png", "TEC_colbygeneplot_Il2ra.blue.png")
   
   expect_type(output, "list")
   expected.elements <- c("data", "plots")
