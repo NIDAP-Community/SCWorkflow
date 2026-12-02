@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "repo": "NIDAP-Community/SCWorkflow",
-  "tag": "test-fixtures-v2",
-  "asset": "SCWorkflow-test-fixtures-v2.tar.gz",
-  "bytes": 593339824,
-  "sha256": "3b32ffd7c935903606996263e7a8c3c9c85557d1a851ec8dfc8a9ab4e2213384",
+  "tag": "test-fixtures-v3",
+  "asset": "SCWorkflow-test-fixtures-v3.tar.gz",
+  "bytes": 593485449,
+  "sha256": "d22e212883a0b42e5fcd2c7f3409bd616b140e49b0c3c7e89ca8e8a1b837cf27",
   "files": [
     {
       "path": "BRCA/BRCA_Combine_and_Renormalize_SO_downsample.rds",
@@ -58,53 +58,53 @@
     },
     {
       "path": "Chariou/h5files/SCAF1713_1_1_filtered_contig_annotations.csv",
-      "bytes": 3703,
-      "sha256": "66f8d430853a1e273f77e10413c01366b7bf1ca5e31d17ffb73ba3f6d50fbeb4"
+      "bytes": 6524,
+      "sha256": "7b3a40b07ca142495804c423db014432a7bfa5a7dc101714bc2df6163ad8316a"
     },
     {
       "path": "Chariou/h5files/SCAF1713_1_1_filtered_feature_bc_matrix.h5",
-      "bytes": 1407670,
-      "sha256": "25f48d4146547a8bd846c9719003fbbc0189e9b316f2b3958c2446a0c3b46d2f"
+      "bytes": 1429922,
+      "sha256": "f08f449d9e34a5e5c75e6f7e5ac64fcf46e6a110614f96f5f03b33cd785fb6fe"
     },
     {
       "path": "Chariou/h5files/SCAF1714_2_1_filtered_contig_annotations.csv",
-      "bytes": 5899,
-      "sha256": "1b3217c05dd12a62da12604bac49dcc35332a4a3b49f3743bef6513255db7a36"
+      "bytes": 7283,
+      "sha256": "2de62f456ed201bb5b64b2136a57940bd5d37237cd18eccdbf40558bc3d17306"
     },
     {
       "path": "Chariou/h5files/SCAF1714_2_1_filtered_feature_bc_matrix.h5",
-      "bytes": 1131185,
-      "sha256": "9e5e0b571914ac18c8f6a2769f960f0a4c6e8988fde896662b499ef867951fdf"
+      "bytes": 1116096,
+      "sha256": "37887c0a330a8f3dfea61f7b26641071ace3f421b62b78cc7eccee52ada2213e"
     },
     {
       "path": "Chariou/h5files/SCAF1715_3_1_filtered_contig_annotations.csv",
-      "bytes": 3514,
-      "sha256": "6a161e5cc97a1adbee917e05083adf4f34efe7d496b389e9143ebea9b6935b65"
+      "bytes": 7790,
+      "sha256": "e578e202d6e17302313b13fbf25e77aa0cebd0e34ddb7d93ba52172d4082ebaa"
     },
     {
       "path": "Chariou/h5files/SCAF1715_3_1_filtered_feature_bc_matrix.h5",
-      "bytes": 1327788,
-      "sha256": "34b037fc2e5ec6277d9e3a26a661891f1e9475f934cb6f7fcb5750c42067c6e5"
+      "bytes": 1390891,
+      "sha256": "afc246f1b0b73c09e93c06e65edba4b7a8dc39b14cdb03eac84ad27fe79ff6d5"
     },
     {
       "path": "Chariou/h5files/SCAF1716_4_1_filtered_contig_annotations.csv",
-      "bytes": 4911,
-      "sha256": "59657fbba1adb230ca4f739c6a7b4f2c21e181a18f5c84bb00a1ae838d0a0249"
+      "bytes": 7527,
+      "sha256": "48683f30c7a34729b03f52bacb6d8ea5710901fc1982bc2d521587211d35fc8c"
     },
     {
       "path": "Chariou/h5files/SCAF1716_4_1_filtered_feature_bc_matrix.h5",
-      "bytes": 1154334,
-      "sha256": "6433081c78dae09526331eaec70757389611a9df5baabd4e5463ec1fe268b3ff"
+      "bytes": 1214890,
+      "sha256": "9b618b87ae1ca7a0e2ae9a016b508e05c2d3d66d18e1dcfa3471a3a5011aca9f"
     },
     {
       "path": "Chariou/h5files/SCAF1717_5_1_filtered_contig_annotations.csv",
-      "bytes": 1362,
-      "sha256": "467c35142ad612f07d7061d8a16e717d34d47accf0444ec53335feb39d2a27ab"
+      "bytes": 5787,
+      "sha256": "1388df69eb28730ecb7d3df0acd8df6cbbdb63ad415ad5c64e21350a422442ba"
     },
     {
       "path": "Chariou/h5files/SCAF1717_5_1_filtered_feature_bc_matrix.h5",
-      "bytes": 1221044,
-      "sha256": "8ce93cbb7fab696baea222cb617c70d3d87ae639d2e48ca30fe613b49fb83bb0"
+      "bytes": 1240437,
+      "sha256": "ff640de89da8458f8c21ecfff470aba14d0e44ce8d23d3bea991389643878599"
     },
     {
       "path": "Marker_Table_demo.csv",
