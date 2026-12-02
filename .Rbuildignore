@@ -1,7 +1,15 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^\.github$
+^\.agents$
 ^docs$
+^ci-artifacts$
+^tests/testthat/fixtures$
+^tests/testthat/fixtures_raw_small$
+^tests/testthat/output$
+^tests/testthat/_snaps/.*\.new\.
+^vignettes/Getting Started and Quality Control\.html$
+^vignettes/Getting Started and Quality Control_files$
 ^Dockerfile$
 ^Dockerfiles/.*$
 ^Conda_Recipe/.*$

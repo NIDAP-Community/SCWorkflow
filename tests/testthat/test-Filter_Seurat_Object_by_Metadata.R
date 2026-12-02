@@ -6,15 +6,15 @@ test_that(
     output <- do.call(filterSeuratObjectByMetadata, tec.data)
     
     ggsave("output/TEC_fsobm.plot1.png",
-           output$plot1,
+          output$plots$plot1,
            width = 10,
            height = 10)
-    expect_snapshot_file("output", "TEC_fsobm.plot1.png")
+            expect_snapshot_file("output/TEC_fsobm.plot1.png", "TEC_fsobm.plot1.png")
     ggsave("output/TEC_fsobm.plot2.png",
-           output$plot2,
+          output$plots$plot2,
            width = 10,
            height = 10)
-    expect_snapshot_file("output", "TEC_fsobm.plot2.png")
+            expect_snapshot_file("output/TEC_fsobm.plot2.png", "TEC_fsobm.plot2.png")
     
     expect_type(output, "list")
     expected.elements = c("object", "plots")
@@ -32,18 +32,18 @@ test_that("Test Filter Seurat Object by Metadata using Chariou (Mouse) dataset",
             
             ggsave(
               "output/Chariou_fsobm.plot1.png",
-              output$plot1,
+              output$plots$plot1,
               width = 10,
               height = 10
             )
-            expect_snapshot_file("output", "Chariou_fsobm.plot1.png")
+            expect_snapshot_file("output/Chariou_fsobm.plot1.png", "Chariou_fsobm.plot1.png")
             ggsave(
               "output/Chariou_fsobm.plot2.png",
-              output$plot2,
+              output$plots$plot2,
               width = 10,
               height = 10
             )
-            expect_snapshot_file("output", "Chariou_fsobm.plot2.png")
+            expect_snapshot_file("output/Chariou_fsobm.plot2.png", "Chariou_fsobm.plot2.png")
             
             expect_type(output, "list")
             expected.elements = c("object", "plots")
@@ -116,18 +116,18 @@ test_that("Test Filter Seurat Object by Metadata using BRCA (Human) dataset",
             
             ggsave(
               "output/BRCA_fsobm.plot1.png",
-              output$plot1,
+              output$plots$plot1,
               width = 10,
               height = 10
             )
-            expect_snapshot_file("output", "BRCA_fsobm.plot1.png")
+            expect_snapshot_file("output/BRCA_fsobm.plot1.png", "BRCA_fsobm.plot1.png")
             ggsave(
               "output/BRCA_fsobm.plot2.png",
-              output$plot2,
+              output$plots$plot2,
               width = 10,
               height = 10
             )
-            expect_snapshot_file("output", "BRCA_fsobm.plot2.png")
+            expect_snapshot_file("output/BRCA_fsobm.plot2.png", "BRCA_fsobm.plot2.png")
             
             expect_type(output, "list")
             expected.elements = c("object", "plots")
@@ -144,18 +144,18 @@ test_that("Test Filter Seurat Object by Metadata using NSCLCmulti (Human) data",
             
             ggsave(
               "output/NSCLCmulti_fsobm.plot1.png",
-              output$plot1,
+              output$plots$plot1,
               width = 10,
               height = 10
             )
-            expect_snapshot_file("output", "NSCLCmulti_fsobm.plot1.png")
+            expect_snapshot_file("output/NSCLCmulti_fsobm.plot1.png", "NSCLCmulti_fsobm.plot1.png")
             ggsave(
               "output/NSCLCmulti_fsobm.plot2.png",
-              output$plot2,
+              output$plots$plot2,
               width = 10,
               height = 10
             )
-            expect_snapshot_file("output", "NSCLCmulti_fsobm.plot2.png")
+            expect_snapshot_file("output/NSCLCmulti_fsobm.plot2.png", "NSCLCmulti_fsobm.plot2.png")
             
             expect_type(output, "list")
             expected.elements = c("object", "plots")
@@ -166,26 +166,26 @@ test_that("Test Filter Seurat Object by Metadata using NSCLCmulti (Human) data",
 
 
 
-test_that("Test Filter Seurat Object by Metadata using PBMCsingle (Human) data",
+test_that("Test Filter Seurat Object by Metadata using NSCLC_Single (Human) data",
           {
-            pbmc.single.data <- getParamFSOBM("pbmc-single")
+            NSCLC_Single.data <- getParamFSOBM("NSCLC_Single")
             output <-
-              do.call(filterSeuratObjectByMetadata, pbmc.single.data)
+              do.call(filterSeuratObjectByMetadata, NSCLC_Single.data)
             
             ggsave(
-              "output/PBMCsingle_fsobm.plot1.png",
-              output$plot1,
+              "output/NSCLC_Single_fsobm.plot1.png",
+              output$plots$plot1,
               width = 10,
               height = 10
             )
-            expect_snapshot_file("output", "PBMCsingle_fsobm.plot1.png")
+            expect_snapshot_file("output/NSCLC_Single_fsobm.plot1.png", "NSCLC_Single_fsobm.plot1.png")
             ggsave(
-              "output/PBMCsingle_fsobm.plot2.png",
-              output$plot2,
+              "output/NSCLC_Single_fsobm.plot2.png",
+              output$plots$plot2,
               width = 10,
               height = 10
             )
-            expect_snapshot_file("output", "PBMCsingle_fsobm.plot2.png")
+            expect_snapshot_file("output/NSCLC_Single_fsobm.plot2.png", "NSCLC_Single_fsobm.plot2.png")
             
             expect_type(output, "list")
             expected.elements = c("object", "plots")
