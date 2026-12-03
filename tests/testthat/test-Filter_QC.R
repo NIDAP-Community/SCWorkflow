@@ -35,6 +35,8 @@ for (data in c('TEC','Chariou','NSCLC_Single','NSCLC_Multi')) {
     # plot slot contains data
     expect_true(object.size(filter.qc.out$plots) > 0)
     
+    expect_composed_plot_data(filter.qc.out$plots$PostFilterCombined,
+      test_path("_plot-data", "Filter_QC", paste0(data, "_Standard_PostFilterCombined.rds")))
     skip_on_ci()
     expect_snapshot_file(
       .drawFig(filter.qc.out$plots$PostFilterCombined),
@@ -76,6 +78,8 @@ for (data in c('Chariou')) {
      5)
 
     
+    expect_composed_plot_data(filter.qc.out$plots$PostFilterCombined,
+      test_path("_plot-data", "Filter_QC", paste0(data, "_filter.vdj.genes_PostFilterCombined.rds")))
     skip_on_ci()
     expect_snapshot_file(
       .drawFig(filter.qc.out$plots$PostFilterCombined),
