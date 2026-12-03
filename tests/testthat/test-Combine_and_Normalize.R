@@ -271,6 +271,8 @@ for (data in c('TEC')) {
              expect_true(
                object.size(combine.renormalize.out$plots$JackStraw) > 0)
              
+             expect_plot_data(combine.renormalize.out$plots$`Elbow Plot Individual`,
+               test_path("_plot-data", "Combine_and_Normalize", "TEC_SelectPCsPlot_Elbow_Individual.rds"))
              skip_on_ci()
              expect_snapshot_file(
                .drawFig(combine.renormalize.out$plots$TSNE),

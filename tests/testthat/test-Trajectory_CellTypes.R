@@ -129,6 +129,24 @@ testthat::test_that("load_seurat_object preserves errors for invalid inputs", {
   skip_if_packages_missing(required_pkgs)
   seurat_obj <- build_test_seurat()
   metadata <- data.frame(cluster = seurat_obj$cluster, row.names = colnames(seurat_obj))
+  captured.plots <- list()
+  capture.plot <- function(plot, ...) {
+    if (inherits(plot, "ggplot")) {
+      captured.plots[[length(captured.plots) + 1L]] <<- plot
+      return(invisible(plot))
+    }
+    base::print(plot, ...)
+  }
+  trajectory <- Trajectory_CellTypes
+  environment(trajectory) <- list2env(list(
+    print = capture.plot,
+    plot = function(plot, ...) {
+      if (inherits(plot, "ggplot")) return(capture.plot(plot, ...))
+      graphics::plot(plot, ...)
+    }
+  ), parent = environment(Trajectory_CellTypes))
+  Trajectory_CellTypes <- trajectory
+  withr::local_pdf(file = tempfile(fileext = ".pdf"))
   set.seed(7)
   testthat::expect_invisible(
     Trajectory_CellTypes(
@@ -138,4 +156,6 @@ testthat::test_that("load_seurat_object preserves errors for invalid inputs", {
       Custom_Gene_List = "g1,g2"
     )
   )
+  expect_plot_data(captured.plots,
+    test_path("_plot-data", "Trajectory_CellTypes", "minimal-input.rds"))
 })

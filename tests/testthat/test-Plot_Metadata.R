@@ -115,6 +115,8 @@ test_that("plotMetadata logs selected samples and preserves the full returned da
       )
     ))
 
+    expect_plot_data(output$plots,
+      test_path("_plot-data", "Plot_Metadata", paste0("selected-samples-", sample.metadata.column, ".rds")))
     expect_length(output$plots, 1)
     expect_equal(nrow(output$plots[[1]]$data), length(selected.cells))
     expect_setequal(output$plots[[1]]$data$clusid, selected.samples)
@@ -157,6 +159,9 @@ test_that("plotMetadata logs all cells when no samples are selected", {
         )
       )
 
+      expect_plot_data(output$plots,
+        test_path("_plot-data", "Plot_Metadata", paste0("all-samples-", sample.metadata.column, "-",
+          if (is.null(empty.selection)) "null" else if (!length(empty.selection)) "empty" else "expression", ".rds")))
       expect_true(any(grepl(
         "No samples specified. Using all samples...", captured.output, fixed = TRUE
       )))
@@ -238,6 +243,9 @@ test_that("plotMetadata warns before listing options and plots existing metadata
       )
     ))
 
+    expect_plot_data(output$plots,
+      test_path("_plot-data", "Plot_Metadata", paste0("valid-columns-",
+        if (length(metadata.selection) > 1L) "vector" else "expression", ".rds")))
     warning.positions <- which(captured.events == expected.warning)
     options.positions <- which(startsWith(captured.events, "Possible metadata columns to select:"))
     expect_length(warning.positions, 1)
@@ -348,6 +356,8 @@ test_that("plotMetadata logs resolved reductions after sample counts", {
           }
         )
       ))
+      expect_plot_data(output$plots,
+        test_path("_plot-data", "Plot_Metadata", paste0("reduction-", reduction.name, ".rds")))
       sample.position <- which(startsWith(captured.messages, "Selected samples (orig.ident):"))
       count.position <- which(startsWith(captured.messages, "Plotting "))
       reduction.position <- which(startsWith(captured.messages, "Running plotMetadata with reduction:"))
@@ -391,6 +401,7 @@ test_that("plotMetadata defaults an empty reduction type to umap", {
 
   output <- do.call(plotMetadata, chariou.data)
 
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "empty-reduction.rds"))
   expect_length(output$plots, 3)
 })
 
@@ -457,6 +468,7 @@ test_that("plotMetadata permits summary cutoffs above 20 when values are availab
 
   output <- do.call(plotMetadata, chariou.data)
 
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "summary-above-20.rds"))
   expect_length(output$plots, 4)
 })
 
@@ -469,6 +481,7 @@ test_that("plotMetadata logs applied metadata summarization", {
     output <- do.call(plotMetadata, chariou.data)
   )
 
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "summary-logging.rds"))
   expect_length(output$plots, 3)
   expect_true(any(captured.output == paste0(
     "[1] \"Summarizing metadata column 'SCT_snn_res.2.4': retaining the 5 most frequent values, labeling non-retained values as Other, and labeling missing values as NA.\""
@@ -487,6 +500,7 @@ test_that("plotMetadata retains missing summarized values as grey NA cells", {
 
   output <- do.call(plotMetadata, chariou.data)
 
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "summarized-na.rds"))
   plot <- output$plots[[2]]
   built.plot <- ggplot2::ggplot_build(plot)
   missing.cells <- is.na(plot$data$clusid)
@@ -511,6 +525,9 @@ test_that("plotMetadata retains categorical NA cells in grey with an NA legend e
     for (show.labels in c(FALSE, TRUE)) {
       input$show.labels <- show.labels
       output <- do.call(plotMetadata, input)
+      expect_plot_data(output$plots,
+        test_path("_plot-data", "Plot_Metadata", paste0("categorical-na-",
+          if (all(is.na(metadata.values))) "all" else class(metadata.values)[1], "-", show.labels, ".rds")))
       plot <- output$plots[[1]]
       built.plot <- ggplot2::ggplot_build(plot)
       missing.cells <- is.na(plot$data$clusid)
@@ -538,6 +555,9 @@ test_that("plotMetadata retains numeric NA cells in grey without losing the cont
   for (metadata.values in list(numeric.values, rep(NA_real_, ncol(input$object)))) {
     input$object@meta.data$metadata_with_na <- metadata.values
     output <- do.call(plotMetadata, input)
+    expect_plot_data(output$plots,
+      test_path("_plot-data", "Plot_Metadata", paste0("numeric-na-",
+        if (all(is.na(metadata.values))) "all" else "partial", ".rds")))
     plot <- output$plots[[1]]
     built.plot <- ggplot2::ggplot_build(plot)
     missing.cells <- is.na(plot$data$clusid)
@@ -564,6 +584,8 @@ test_that("plotMetadata applies dot.size to categorical and numeric metadata inc
     input$dot.size <- dot.size
     output <- do.call(plotMetadata, input)
 
+    expect_plot_data(output$plots,
+      test_path("_plot-data", "Plot_Metadata", paste0("dot-size-", dot.size, ".rds")))
     expect_length(output$plots, 2)
     for (plot in output$plots) {
       point.data <- ggplot2::ggplot_build(plot)$data[[1]]
@@ -589,6 +611,7 @@ test_that("plotMetadata preserves exact metadata column names", {
     )
   )
 
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "exact-column-names.rds"))
   expect_length(output$plots, 1)
   expect_identical(colnames(output$object@meta.data), original.metadata.columns)
   expect_true(any(grepl("  - SCT_snn_res.2.4", captured.messages, fixed = TRUE)))
@@ -606,6 +629,7 @@ test_that("plotMetadata accepts orig_ident without renaming metadata columns", {
     output <- do.call(plotMetadata, chariou.data)
   )
 
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "orig-ident-underscore.rds"))
   expect_length(output$plots, 1)
   expect_identical(colnames(output$object@meta.data), original.metadata.columns)
   expect_true("orig_ident" %in% colnames(output$object@meta.data))
@@ -619,6 +643,8 @@ test_that("plotMetadata adds labels only when show.labels is TRUE", {
 
   chariou.data$show.labels <- FALSE
   output.without.labels <- do.call(plotMetadata, chariou.data)
+  expect_plot_data(output.without.labels$plots,
+    test_path("_plot-data", "Plot_Metadata", "without-labels.rds"))
   layer.geoms.without.labels <- vapply(
     output.without.labels$plots[[1]]$layers,
     function(layer) class(layer$geom)[1],
@@ -628,6 +654,8 @@ test_that("plotMetadata adds labels only when show.labels is TRUE", {
 
   chariou.data$show.labels <- TRUE
   output.with.labels <- do.call(plotMetadata, chariou.data)
+  expect_plot_data(output.with.labels$plots,
+    test_path("_plot-data", "Plot_Metadata", "with-labels.rds"))
   layer.geoms.with.labels <- vapply(
     output.with.labels$plots[[1]]$layers,
     function(layer) class(layer$geom)[1],
@@ -643,6 +671,7 @@ test_that("plotMetadata applies legend text size and position", {
   chariou.data$legend.position <- "bottom"
 
   output <- do.call(plotMetadata, chariou.data)
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "legend-theme.rds"))
   plot <- output$plots[[1]]
 
   expect_identical(plot$theme$legend.position, "bottom")
@@ -653,104 +682,119 @@ test_that("Test Plot Metadata using TEC (Mouse) dataset", {
   tec.data <- getParamPM("TEC")
   output <- do.call(plotMetadata, tec.data)
 
-  ggsave("output/TEC_plotmet.png", output$plot[[1]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet1.png")
-  ggsave("output/TEC_plotmet.png", output$plot[[2]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet2.png")
-  ggsave("output/TEC_plotmet.png", output$plot[[3]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet3.png")
-  ggsave("output/TEC_plotmet.png", output$plot[[4]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet4.png")
-  ggsave("output/TEC_plotmet.png", output$plot[[5]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet5.png")
-  ggsave("output/TEC_plotmet.png", output$plot[[6]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet6.png")
-
   expect_type(output, "list")
   expected.elements = c("object", "plots")
   expect_setequal(names(output), expected.elements)
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "TEC_plotmet.rds"))
+  skip_on_ci()
+
+  snapshot.path <- file.path(tempdir(), "TEC_plotmet.png")
+  ggsave(snapshot.path, output$plot[[1]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet1.png")
+  ggsave(snapshot.path, output$plot[[2]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet2.png")
+  ggsave(snapshot.path, output$plot[[3]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet3.png")
+  ggsave(snapshot.path, output$plot[[4]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet4.png")
+  ggsave(snapshot.path, output$plot[[5]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet5.png")
+  ggsave(snapshot.path, output$plot[[6]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet6.png")
 })
 
 test_that("Test Plot Metadata using Chariou (Mouse) dataset", {
   chariou.data <- getParamPM("Chariou")
   output <- do.call(plotMetadata, chariou.data)
 
-  ggsave("output/Chariou_plotmet.png", output$plot[[1]], width = 10, height = 10)
-  expect_snapshot_file("output/Chariou_plotmet.png", "Chariou_plotmet1.png")
-  ggsave("output/Chariou_plotmet.png", output$plot[[2]], width = 10, height = 10)
-  expect_snapshot_file("output/Chariou_plotmet.png", "Chariou_plotmet2.png")
-  ggsave("output/Chariou_plotmet.png", output$plot[[3]], width = 10, height = 10)
-  expect_snapshot_file("output/Chariou_plotmet.png", "Chariou_plotmet3.png")
-
   expect_type(output, "list")
   expected.elements = c("object", "plots")
   expect_setequal(names(output), expected.elements)
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "Chariou_plotmet.rds"))
+  skip_on_ci()
+
+  snapshot.path <- file.path(tempdir(), "Chariou_plotmet.png")
+  ggsave(snapshot.path, output$plot[[1]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "Chariou_plotmet1.png")
+  ggsave(snapshot.path, output$plot[[2]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "Chariou_plotmet2.png")
+  ggsave(snapshot.path, output$plot[[3]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "Chariou_plotmet3.png")
 })
 
 test_that("Test Plot Metadata using BRCA (Human) dataset", {
   brca.data <- getParamPM("BRCA")
   output <- do.call(plotMetadata, brca.data)
 
-  ggsave("output/BRCA_plotmet.png", output$plot[[1]], width = 10, height = 10)
-  expect_snapshot_file("output/BRCA_plotmet.png", "BRCA_plotmet1.png")
-  ggsave("output/BRCA_plotmet.png", output$plot[[2]], width = 10, height = 10)
-  expect_snapshot_file("output/BRCA_plotmet.png", "BRCA_plotmet2.png")
-  ggsave("output/BRCA_plotmet.png", output$plot[[3]], width = 10, height = 10)
-  expect_snapshot_file("output/BRCA_plotmet.png", "BRCA_plotmet3.png")
-  ggsave("output/BRCA_plotmet.png", output$plot[[4]], width = 10, height = 10)
-  expect_snapshot_file("output/BRCA_plotmet.png", "BRCA_plotmet4.png")
-  ggsave("output/BRCA_plotmet.png", output$plot[[5]], width = 10, height = 10)
-  expect_snapshot_file("output/BRCA_plotmet.png", "BRCA_plotmet5.png")
-  ggsave("output/BRCA_plotmet.png", output$plot[[6]], width = 10, height = 10)
-  expect_snapshot_file("output/BRCA_plotmet.png", "BRCA_plotmet6.png")
-
   expect_type(output, "list")
   expected.elements = c("object", "plots")
   expect_setequal(names(output), expected.elements)
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "BRCA_plotmet.rds"))
+  skip_on_ci()
+
+  snapshot.path <- file.path(tempdir(), "BRCA_plotmet.png")
+  ggsave(snapshot.path, output$plot[[1]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "BRCA_plotmet1.png")
+  ggsave(snapshot.path, output$plot[[2]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "BRCA_plotmet2.png")
+  ggsave(snapshot.path, output$plot[[3]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "BRCA_plotmet3.png")
+  ggsave(snapshot.path, output$plot[[4]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "BRCA_plotmet4.png")
+  ggsave(snapshot.path, output$plot[[5]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "BRCA_plotmet5.png")
+  ggsave(snapshot.path, output$plot[[6]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "BRCA_plotmet6.png")
 })
 
 test_that("Test Plot Metadata using NSCLCmulti (Human) dataset", {
   nsclc.multi.data <- getParamPM("nsclc-multi")
   output <- do.call(plotMetadata, nsclc.multi.data)
 
-  ggsave("output/NSCLCmulti_plotmet.png", output$plot[[1]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLCmulti_plotmet.png", "NSCLCmulti_plotmet1.png")
-  ggsave("output/NSCLCmulti_plotmet.png", output$plot[[2]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLCmulti_plotmet.png", "NSCLCmulti_plotmet2.png")
-  ggsave("output/NSCLCmulti_plotmet.png", output$plot[[3]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLCmulti_plotmet.png", "NSCLCmulti_plotmet3.png")
-  ggsave("output/NSCLCmulti_plotmet.png", output$plot[[4]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLCmulti_plotmet.png", "NSCLCmulti_plotmet4.png")
-  ggsave("output/NSCLCmulti_plotmet.png", output$plot[[5]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLCmulti_plotmet.png", "NSCLCmulti_plotmet5.png")
-  ggsave("output/NSCLCmulti_plotmet.png", output$plot[[6]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLCmulti_plotmet.png", "NSCLCmulti_plotmet6.png")
-
   expect_type(output, "list")
   expected.elements = c("object", "plots")
   expect_setequal(names(output), expected.elements)
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "NSCLCmulti_plotmet.rds"))
+  skip_on_ci()
+
+  snapshot.path <- file.path(tempdir(), "NSCLCmulti_plotmet.png")
+  ggsave(snapshot.path, output$plot[[1]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLCmulti_plotmet1.png")
+  ggsave(snapshot.path, output$plot[[2]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLCmulti_plotmet2.png")
+  ggsave(snapshot.path, output$plot[[3]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLCmulti_plotmet3.png")
+  ggsave(snapshot.path, output$plot[[4]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLCmulti_plotmet4.png")
+  ggsave(snapshot.path, output$plot[[5]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLCmulti_plotmet5.png")
+  ggsave(snapshot.path, output$plot[[6]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLCmulti_plotmet6.png")
 })
 
 test_that("Test Plot Metadata using NSCLC_Single (Human) dataset", {
   NSCLC_Single.data <- getParamPM("NSCLC_Single")
   output <- do.call(plotMetadata, NSCLC_Single.data)
 
-  ggsave("output/NSCLC_Single_plotmet.png", output$plot[[1]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLC_Single_plotmet.png", "NSCLC_Single_plotmet1.png")
-  ggsave("output/NSCLC_Single_plotmet.png", output$plot[[2]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLC_Single_plotmet.png", "NSCLC_Single_plotmet2.png")
-  ggsave("output/NSCLC_Single_plotmet.png", output$plot[[3]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLC_Single_plotmet.png", "NSCLC_Single_plotmet3.png")
-  ggsave("output/NSCLC_Single_plotmet.png", output$plot[[4]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLC_Single_plotmet.png", "NSCLC_Single_plotmet4.png")
-  ggsave("output/NSCLC_Single_plotmet.png", output$plot[[5]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLC_Single_plotmet.png", "NSCLC_Single_plotmet5.png")
-  ggsave("output/NSCLC_Single_plotmet.png", output$plot[[6]], width = 10, height = 10)
-  expect_snapshot_file("output/NSCLC_Single_plotmet.png", "NSCLC_Single_plotmet6.png")
-
   expect_type(output, "list")
   expected.elements = c("object", "plots")
   expect_setequal(names(output), expected.elements)
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "NSCLC_Single_plotmet.rds"))
+  skip_on_ci()
+
+  snapshot.path <- file.path(tempdir(), "NSCLC_Single_plotmet.png")
+  ggsave(snapshot.path, output$plot[[1]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLC_Single_plotmet1.png")
+  ggsave(snapshot.path, output$plot[[2]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLC_Single_plotmet2.png")
+  ggsave(snapshot.path, output$plot[[3]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLC_Single_plotmet3.png")
+  ggsave(snapshot.path, output$plot[[4]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLC_Single_plotmet4.png")
+  ggsave(snapshot.path, output$plot[[5]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLC_Single_plotmet5.png")
+  ggsave(snapshot.path, output$plot[[6]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "NSCLC_Single_plotmet6.png")
 })
 
 test_that("Test Plot Metadata using TEC (Mouse) dataset; UMAP", {
@@ -758,20 +802,23 @@ test_that("Test Plot Metadata using TEC (Mouse) dataset; UMAP", {
   tec.data$reduction.type <- "umap"
   output <- do.call(plotMetadata, tec.data)
 
-  ggsave("output/TEC_plotmet.png", output$plot[[1]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet1.umap.png")
-  ggsave("output/TEC_plotmet.png", output$plot[[2]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet2.umap.png")
-  ggsave("output/TEC_plotmet.png", output$plot[[3]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet3.umap.png")
-  ggsave("output/TEC_plotmet.png", output$plot[[4]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet4.umap.png")
-  ggsave("output/TEC_plotmet.png", output$plot[[5]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet5.umap.png")
-  ggsave("output/TEC_plotmet.png", output$plot[[6]], width = 10, height = 10)
-  expect_snapshot_file("output/TEC_plotmet.png", "TEC_plotmet6.umap.png")
-
   expect_type(output, "list")
   expected.elements = c("object", "plots")
   expect_setequal(names(output), expected.elements)
+  expect_plot_data(output$plots, test_path("_plot-data", "Plot_Metadata", "TEC_plotmet.umap.rds"))
+  skip_on_ci()
+
+  snapshot.path <- file.path(tempdir(), "TEC_plotmet.png")
+  ggsave(snapshot.path, output$plot[[1]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet1.umap.png")
+  ggsave(snapshot.path, output$plot[[2]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet2.umap.png")
+  ggsave(snapshot.path, output$plot[[3]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet3.umap.png")
+  ggsave(snapshot.path, output$plot[[4]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet4.umap.png")
+  ggsave(snapshot.path, output$plot[[5]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet5.umap.png")
+  ggsave(snapshot.path, output$plot[[6]], width = 10, height = 10)
+  expect_snapshot_file(snapshot.path, "TEC_plotmet6.umap.png")
 })
