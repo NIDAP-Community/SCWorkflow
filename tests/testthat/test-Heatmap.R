@@ -1,3 +1,46 @@
+test_that("Heatmap content comparisons detect values, annotations, ordering, and styles", {
+  values <- matrix(as.double(1:12), nrow = 3, dimnames = list(letters[1:3], LETTERS[1:4]))
+  make.plot <- function(matrix = values, groups = c("A", "A", "B", "B"),
+                        title = "Expression", colours = c("white", "red")) {
+    ComplexHeatmap::Heatmap(matrix, name = "Expression", cluster_rows = FALSE,
+      cluster_columns = FALSE, column_title = title,
+      col = grDevices::colorRampPalette(colours)(12),
+      top_annotation = ComplexHeatmap::HeatmapAnnotation(group = groups,
+        col = list(group = c(A = "green", B = "gold"))))
+  }
+  plot <- make.plot()
+  baseline <- tempfile(fileext = ".rds")
+  expect_error(heatmap_plot_data(list()), "ComplexHeatmap Heatmap object", fixed = TRUE)
+  expect_error(expect_heatmap_plot_data(plot, NA_character_), "single file path", fixed = TRUE)
+  expect_error(expect_heatmap_plot_data(plot, baseline), "Missing heatmap baseline", fixed = TRUE)
+  extracted <- heatmap_plot_data(plot)
+  expect_identical(extracted$matrix$dim, dim(values))
+  expect_identical(extracted$matrix$dimnames, dimnames(values))
+  expect_named(extracted$matrix$row_sha256, rownames(values))
+  expect_equal(unname(nchar(extracted$matrix$row_sha256)), rep(64L, nrow(values)))
+  expect_lt(length(memCompress(serialize(extracted, NULL), "xz")), 2048)
+  saveRDS(extracted, baseline, compress = "xz")
+  expect_silent(expect_heatmap_plot_data(make.plot(), baseline))
+  changed <- values
+  changed[1, 1] <- 40
+  expect_failure(expect_heatmap_plot_data(make.plot(matrix = changed), baseline))
+  changed <- values
+  changed[1, 1] <- changed[1, 1] + 1e-10
+  expect_failure(expect_heatmap_plot_data(make.plot(matrix = changed), baseline))
+  expect_failure(expect_heatmap_plot_data(make.plot(groups = c("B", "A", "A", "B")), baseline))
+  expect_failure(expect_heatmap_plot_data(make.plot(matrix = values[3:1, ]), baseline))
+  expect_failure(expect_heatmap_plot_data(make.plot(matrix = values[, 4:1]), baseline))
+  expect_failure(expect_heatmap_plot_data(make.plot(title = "Changed"), baseline))
+  expect_failure(expect_heatmap_plot_data(make.plot(colours = c("white", "blue")), baseline))
+  withr::with_seed(15, {
+    seed <- .Random.seed
+    device <- grDevices::dev.cur()
+    expect_identical(heatmap_plot_data(plot), heatmap_plot_data(plot))
+    expect_identical(.Random.seed, seed)
+    expect_identical(grDevices::dev.cur(), device)
+  })
+})
+
 test_that("Produce heatmap and return plot and filtered dataframe: TEC data",
 {
   cr.object <- getParamHM("TEC")
@@ -6,6 +49,8 @@ test_that("Produce heatmap and return plot and filtered dataframe: TEC data",
   expect_type(output, "list")
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "TEC_heatmap.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                                  "TEC_heatmap.png")
@@ -23,6 +68,8 @@ test_that("Heatmap scaled vs unscaled", {
 
   expect_false(isTRUE(all.equal(a, b)))
 
+  expect_heatmap_plot_data(output2$plots,
+    test_path("_plot-data", "Heatmap", "TEC_heatmap_unscaled.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output2$plots),
                        "TEC_heatmap_unscaled.png")
@@ -383,6 +430,8 @@ test_that("Produce heatmap - Chariou data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "Chariou_heatmap.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                        "Chariou_heatmap.png")
@@ -396,6 +445,8 @@ test_that("Chariou with no additional protein/transcript annotations", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "Chariou_heatmap2.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                        "Chariou_heatmap2.png")
@@ -416,6 +467,8 @@ test_that("Produce heatmap - NSCLC_Single data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "NSCLC_Single_heatmap.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                        "NSCLC_Single_heatmap.png")
@@ -430,6 +483,8 @@ test_that("Produce heatmap with protein using NSCLC multi data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "nsclc-multi_heatmap.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                        "nsclc-multi_heatmap.png")
@@ -443,6 +498,8 @@ test_that("Produce heatmap with filtered dataframe - BRCA data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "BRCA_heatmap.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                        "BRCA_heatmap.png")

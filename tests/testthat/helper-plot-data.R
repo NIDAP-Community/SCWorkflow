@@ -58,7 +58,14 @@ composed_plot_data <- function(plot) {
       fields <- unclass(value)
       fields$name <- NULL
       fields$parent <- NULL
-      return(list(class = class(value), fields = lapply(fields, normalize)))
+      fields <- lapply(fields, normalize)
+      if (inherits(value, "vpList")) {
+        fields <- unname(fields)
+        keys <- vapply(fields, function(child) paste(serialize(child, NULL, version = 2),
+          collapse = ""), character(1))
+        fields <- fields[order(keys)]
+      }
+      return(list(class = class(value), fields = fields))
     }
     if (inherits(value, "gList")) {
       return(lapply(unname(unclass(value)), normalize))
@@ -91,6 +98,62 @@ expect_composed_plot_data <- function(plot, baseline) {
     stop("Missing composed-plot baseline: ", baseline)
   }
   actual <- composed_plot_data(plot)
+  testthat::expect_equal(actual, readRDS(baseline), info = basename(baseline))
+  invisible(actual)
+}
+
+plotly_plot_data <- function(plot) {
+  if (!inherits(plot, "plotly")) {
+    stop("Plotly comparisons require a plotly object.")
+  }
+  built <- withr::with_seed(20261201L, plotly::plotly_build(plot))
+  traces <- lapply(built$x$data, function(trace) {
+    trace$uid <- NULL
+    trace
+  })
+  if (!length(traces)) stop("Plotly plot has no traces to compare.")
+  list(data = traces, layout = built$x$layout)
+}
+
+expect_plotly_plot_data <- function(plot, baseline) {
+  if (!is.character(baseline) || length(baseline) != 1L ||
+      is.na(baseline) || !nzchar(baseline)) {
+    stop("baseline must be a single file path.")
+  }
+  if (!file.exists(baseline)) {
+    stop("Missing Plotly baseline: ", baseline)
+  }
+  actual <- plotly_plot_data(plot)
+  testthat::expect_equal(actual, readRDS(baseline), info = basename(baseline))
+  invisible(actual)
+}
+
+heatmap_plot_data <- function(plot) {
+  if (!methods::is(plot, "Heatmap")) {
+    stop("Heatmap comparisons require a ComplexHeatmap Heatmap object.")
+  }
+  withr::local_pdf(file = NULL)
+  grob <- withr::with_seed(20261201L, grid::grid.grabExpr(
+    ComplexHeatmap::draw(plot, newpage = FALSE), wrap = TRUE, wrap.grobs = TRUE
+  ))
+  matrix <- plot@matrix
+  row.hashes <- vapply(seq_len(nrow(matrix)), function(row.index) {
+    digest::digest(matrix[row.index, , drop = FALSE], algo = "sha256", serializeVersion = 2)
+  }, character(1))
+  names(row.hashes) <- rownames(matrix)
+  list(matrix = list(dim = dim(matrix), dimnames = dimnames(matrix), row_sha256 = row.hashes),
+    figure_sha256 = digest::digest(composed_plot_data(grob), algo = "sha256", serializeVersion = 2))
+}
+
+expect_heatmap_plot_data <- function(plot, baseline) {
+  if (!is.character(baseline) || length(baseline) != 1L ||
+      is.na(baseline) || !nzchar(baseline)) {
+    stop("baseline must be a single file path.")
+  }
+  if (!file.exists(baseline)) {
+    stop("Missing heatmap baseline: ", baseline)
+  }
+  actual <- heatmap_plot_data(plot)
   testthat::expect_equal(actual, readRDS(baseline), info = basename(baseline))
   invisible(actual)
 }

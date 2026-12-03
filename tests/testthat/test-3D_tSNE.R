@@ -6,6 +6,8 @@ test_that("Produce 3D tsne plot and return tsne coordinates - TEC Data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
  
+  expect_plotly_plot_data(output$plots,
+    test_path("_plot-data", "3D_tSNE", "TEC_tsne.rds"))
   expect3DHtmlOutput(output$plots)
   }
 )
@@ -37,6 +39,8 @@ test_that("Produce 3D tsne plot and return tsne coordinates - Chariou Data", {
   expect_setequal(names(output), expected.elements)
   expect_true(all(c("tSNE_1", "tSNE_2", "tSNE_3") %in% colnames(output$data)))
 
+  expect_plotly_plot_data(output$plots,
+    test_path("_plot-data", "3D_tSNE", "Chariou_tsne.rds"))
   expect3DHtmlOutput(output$plots)
 }
 )
@@ -49,6 +53,8 @@ test_that("Produce 3D UMAP plot and return UMAP coordinates - Chariou Data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
   expect_true(all(c("UMAP_1", "UMAP_2", "UMAP_3") %in% colnames(output$data)))
+  expect_plotly_plot_data(output$plots,
+    test_path("_plot-data", "3D_tSNE", "Chariou_umap.rds"))
   expect3DHtmlOutput(output$plots)
 })
 
@@ -65,6 +71,8 @@ test_that("Produce 3D tsne plot and return tsne - NSCLC_Single Data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_plotly_plot_data(output$plots,
+    test_path("_plot-data", "3D_tSNE", "NSCLC_Single_tsne.rds"))
   expect3DHtmlOutput(output$plots)
 })
 
@@ -76,6 +84,8 @@ test_that("Produce 3D tsne plot and return tsne - NSCLC-multi Data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_plotly_plot_data(output$plots,
+    test_path("_plot-data", "3D_tSNE", "NSCLC_multi_tsne.rds"))
   expect3DHtmlOutput(output$plots)
 })
 
@@ -87,5 +97,7 @@ test_that("Produce 3D tsne plot and return tsne - BRCA Data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_plotly_plot_data(output$plots,
+    test_path("_plot-data", "3D_tSNE", "BRCA_tsne.rds"))
   expect3DHtmlOutput(output$plots)
 })
