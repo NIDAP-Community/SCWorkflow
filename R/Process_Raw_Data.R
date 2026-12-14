@@ -81,10 +81,10 @@ processRawData <- function(input,
   ## --------- ##
   # library(stringr)
   # Cell Cycle Scoring and Find Variable Features
-  CC_FVF_so <- function(so){
+  CC_FVF_so <- function(so, cell.cycle.genes){
     so <- CellCycleScoring(object = so, 
-                           g2m.features = Seurat::cc.genes$g2m.genes,
-                           s.features = Seurat::cc.genes$s.genes)
+                           g2m.features = cell.cycle.genes$g2m.genes,
+                           s.features = cell.cycle.genes$s.genes)
     so$CC.Difference <- so$S.Score - so$G2M.Score
     return(so)
   }
@@ -361,6 +361,7 @@ processRawData <- function(input,
   
   
   ## Get Cell Cycle information
+  cc.genes <- Seurat::cc.genes
   if (organism == "Human"){
     mitoch = "^MT-"
   }else{
@@ -591,7 +592,7 @@ processRawData <- function(input,
   names(so.orig.nf)=sample.names
   
   ### add cell cycle information
-  so.orig.nf <- lapply(so.orig.nf, CC_FVF_so) %>%suppressWarnings()
+  so.orig.nf <- lapply(so.orig.nf, CC_FVF_so, cell.cycle.genes = cc.genes) %>%suppressWarnings()
   
   
   ### Check Metadata table ####

@@ -130,8 +130,10 @@ sure the package still passes R CMD check.
 ### Test fixtures
 
 Test datasets are published as versioned data assets in the
-[test-fixtures-v1 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v1).
+[test-fixtures-v2 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v2).
 They are not tracked by Git or included in package source archives.
+The bundle includes four frozen celldex reference datasets for offline
+annotation tests.
 
 Test fixtures are restored automatically when tests run. The first restore
 requires internet access and the `piggyback` test dependency; verified local

@@ -8,6 +8,7 @@ for (data in c('TEC','Chariou','NSCLC_Multi','NSCLC_Single')) {
     
     data.run <- getParamRaw(data)
     if(any(file.exists(data.run$input)==F)){next}
+    cell.cycle.genes <- Seurat::cc.genes
     Raw.out <- do.call(processRawData, data.run)
     
     # saveRDS(Raw.out$object, 
@@ -26,7 +27,23 @@ for (data in c('TEC','Chariou','NSCLC_Multi','NSCLC_Single')) {
     expect_true(object.size(Raw.out$object[[1]]@assays$RNA@counts) > 0)
     # plot slot contains data
     expect_true(object.size(Raw.out$plots) > 0)
-    
+
+    expect_identical(Seurat::cc.genes, cell.cycle.genes)
+    if (data.run$organism == "Mouse") {
+      cell.cycle.genes <- lapply(cell.cycle.genes, stringr::str_to_title)
+    }
+    score.columns <- c("S.Score", "G2M.Score", "CC.Difference")
+    for (sample.name in names(Raw.out$object)) {
+      object <- Raw.out$object[[sample.name]]
+      expected <- Seurat::CellCycleScoring(
+        object = object,
+        g2m.features = cell.cycle.genes$g2m.genes,
+        s.features = cell.cycle.genes$s.genes
+      )
+      expected$CC.Difference <- expected$S.Score - expected$G2M.Score
+      expect_equal(object@meta.data[, score.columns],
+                   expected@meta.data[, score.columns])
+    }
     
     # Check for Identical files
     skip_on_ci()
