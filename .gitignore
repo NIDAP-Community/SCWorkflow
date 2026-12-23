@@ -3,8 +3,8 @@
 Rcheck.txt
 tests/testthat/otherData/
 tests/testthat/_snaps/**/*.new.*
+tests/testthat/_snaps/**/*.png
 tests/testthat/fixtures/
-tests/testthat/fixtures_raw_small/
 tests/testthat/output/
 
 .Rproj.user
