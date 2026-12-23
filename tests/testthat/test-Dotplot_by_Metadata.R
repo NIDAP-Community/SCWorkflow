@@ -58,6 +58,8 @@ test_that("dotplot run with warning for fewer categories - TEC Data", {
                  "^There are")
   expect_plot_data(output$plots,
     test_path("_plot-data", "Dotplot_by_Metadata", "TEC_dotplot_fewer_categories.rds"))
+  skip_on_ci()
+  expect_snapshot_file(.drawDotPng(output$plot), "TEC_dotplot_fewer_categories.png")
 })
 
 test_that("dotplot run with error for non-matched category - TEC Data", {
@@ -81,6 +83,8 @@ test_that("dotplot run with warning for duplicate genes", {
   )
   expect_plot_data(output$plots,
     test_path("_plot-data", "Dotplot_by_Metadata", "TEC_dotplot_duplicate_genes.rds"))
+  skip_on_ci()
+  expect_snapshot_file(.drawDotPng(output$plot), "TEC_dotplot_duplicate_genes.png")
 })
 
 test_that("dotplot run with warning for missing genes", {
@@ -93,6 +97,8 @@ test_that("dotplot run with warning for missing genes", {
   )
   expect_plot_data(output$plots,
     test_path("_plot-data", "Dotplot_by_Metadata", "TEC_dotplot_missing_genes.rds"))
+  skip_on_ci()
+  expect_snapshot_file(.drawDotPng(output$plot), "TEC_dotplot_missing_genes.png")
 
   #Full message:
   #There are 2 gene(s) absent from dataset:'Adgre1', 'Ccr2'.

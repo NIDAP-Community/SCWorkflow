@@ -157,3 +157,15 @@ expect_heatmap_plot_data <- function(plot, baseline) {
   testthat::expect_equal(actual, readRDS(baseline), info = basename(baseline))
   invisible(actual)
 }
+
+# Local-only visual check. Call it after skip_on_ci(), at the end of a test, so
+# the skip does not hide the other expectations. The names of the list are the
+# snapshot file names, for example list("valid-input.png" = plot).
+expect_plot_images <- function(plots, width = 10, height = 10) {
+  for (name in names(plots)) {
+    path <- file.path(tempdir(), name)
+    withr::with_seed(20261201L,
+      ggplot2::ggsave(path, plots[[name]], width = width, height = height))
+    testthat::expect_snapshot_file(path, name)
+  }
+}

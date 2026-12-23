@@ -76,6 +76,11 @@ test_that("Blank sample name column uses all samples", {
                    test_path("_plot-data", "Filter_Seurat_Object_by_Metadata", "Chariou_fsobm.allsamples.plot1.rds"))
   expect_plot_data(output$plots$plot2,
                    test_path("_plot-data", "Filter_Seurat_Object_by_Metadata", "Chariou_fsobm.allsamples.plot2.rds"))
+  skip_on_ci()
+  expect_plot_images(list(
+    "Chariou_fsobm.allsamples.plot1.png" = output$plots$plot1,
+    "Chariou_fsobm.allsamples.plot2.png" = output$plots$plot2
+  ))
 })
 
 test_that("Dotted metadata category names are matched after normalization", {
@@ -94,6 +99,11 @@ test_that("Dotted metadata category names are matched after normalization", {
                    test_path("_plot-data", "Filter_Seurat_Object_by_Metadata", "Chariou_fsobm.dotted.plot1.rds"))
   expect_plot_data(output$plots$plot2,
                    test_path("_plot-data", "Filter_Seurat_Object_by_Metadata", "Chariou_fsobm.dotted.plot2.rds"))
+  skip_on_ci()
+  expect_plot_images(list(
+    "Chariou_fsobm.dotted.plot1.png" = output$plots$plot1,
+    "Chariou_fsobm.dotted.plot2.png" = output$plots$plot2
+  ))
 })
 
 test_that("Invalid metadata category prints available category columns", {

@@ -509,6 +509,8 @@ test_that("plotMetadata retains missing summarized values as grey NA cells", {
   expect_true(all(built.plot$data[[1]]$colour[missing.cells] == "grey50"))
   expect_true(anyNA(built.plot$plot$scales$get_scales("colour")$get_breaks()))
   expect_identical(output$object@meta.data, chariou.data$object@meta.data)
+  skip_on_ci()
+  expect_plot_images(list("summarized-na.png" = plot))
 })
 
 test_that("plotMetadata retains categorical NA cells in grey with an NA legend entry", {
@@ -517,6 +519,7 @@ test_that("plotMetadata retains categorical NA cells in grey with an NA legend e
   categorical.values <- rep(
     c("present", "other", "NA", NA_character_), length.out = ncol(input$object)
   )
+  snapshot.plots <- list()
 
   for (metadata.values in list(
     categorical.values, factor(categorical.values), rep(NA_character_, ncol(input$object))
@@ -525,9 +528,11 @@ test_that("plotMetadata retains categorical NA cells in grey with an NA legend e
     for (show.labels in c(FALSE, TRUE)) {
       input$show.labels <- show.labels
       output <- do.call(plotMetadata, input)
+      case.name <- paste0("categorical-na-",
+        if (all(is.na(metadata.values))) "all" else class(metadata.values)[1], "-", show.labels)
       expect_plot_data(output$plots,
-        test_path("_plot-data", "Plot_Metadata", paste0("categorical-na-",
-          if (all(is.na(metadata.values))) "all" else class(metadata.values)[1], "-", show.labels, ".rds")))
+        test_path("_plot-data", "Plot_Metadata", paste0(case.name, ".rds")))
+      snapshot.plots[[paste0(case.name, ".png")]] <- output$plots[[1]]
       plot <- output$plots[[1]]
       built.plot <- ggplot2::ggplot_build(plot)
       missing.cells <- is.na(plot$data$clusid)
@@ -544,6 +549,8 @@ test_that("plotMetadata retains categorical NA cells in grey with an NA legend e
       expect_identical(output$object@meta.data, input$object@meta.data)
     }
   }
+  skip_on_ci()
+  expect_plot_images(snapshot.plots)
 })
 
 test_that("plotMetadata retains numeric NA cells in grey without losing the continuous scale", {
@@ -551,13 +558,19 @@ test_that("plotMetadata retains numeric NA cells in grey without losing the cont
   input$metadata.to.plot <- "metadata_with_na"
   numeric.values <- as.numeric(seq_len(ncol(input$object)))
   numeric.values[seq.int(1L, length(numeric.values), by = 4L)] <- NA_real_
+  snapshot.plots <- list()
 
   for (metadata.values in list(numeric.values, rep(NA_real_, ncol(input$object)))) {
     input$object@meta.data$metadata_with_na <- metadata.values
     output <- do.call(plotMetadata, input)
+    case.name <- paste0("numeric-na-", if (all(is.na(metadata.values))) "all" else "partial")
     expect_plot_data(output$plots,
-      test_path("_plot-data", "Plot_Metadata", paste0("numeric-na-",
-        if (all(is.na(metadata.values))) "all" else "partial", ".rds")))
+      test_path("_plot-data", "Plot_Metadata", paste0(case.name, ".rds")))
+    # The partial case draws the colour bar and the NA legend in a different order
+    # from run to run, so only the all-NA case is image checked.
+    if (all(is.na(metadata.values))) {
+      snapshot.plots[[paste0(case.name, ".png")]] <- output$plots[[1]]
+    }
     plot <- output$plots[[1]]
     built.plot <- ggplot2::ggplot_build(plot)
     missing.cells <- is.na(plot$data$clusid)
@@ -572,6 +585,8 @@ test_that("plotMetadata retains numeric NA cells in grey without losing the cont
     expect_s3_class(ggplot2::ggplotGrob(plot), "gtable")
     expect_identical(output$object@meta.data, input$object@meta.data)
   }
+  skip_on_ci()
+  expect_plot_images(snapshot.plots)
 })
 
 test_that("plotMetadata applies dot.size to categorical and numeric metadata including NA cells", {
@@ -579,6 +594,7 @@ test_that("plotMetadata applies dot.size to categorical and numeric metadata inc
   input$object@meta.data$numeric_for_size <- as.numeric(seq_len(ncol(input$object)))
   input$object@meta.data$numeric_for_size[1] <- NA_real_
   input$metadata.to.plot <- c("orig.ident", "numeric_for_size")
+  snapshot.plots <- list()
 
   for (dot.size in c(0.2, 2.5)) {
     input$dot.size <- dot.size
@@ -587,12 +603,16 @@ test_that("plotMetadata applies dot.size to categorical and numeric metadata inc
     expect_plot_data(output$plots,
       test_path("_plot-data", "Plot_Metadata", paste0("dot-size-", dot.size, ".rds")))
     expect_length(output$plots, 2)
+    snapshot.plots[[paste0("dot-size-", dot.size, "-categorical.png")]] <- output$plots[[1]]
+    snapshot.plots[[paste0("dot-size-", dot.size, "-numeric.png")]] <- output$plots[[2]]
     for (plot in output$plots) {
       point.data <- ggplot2::ggplot_build(plot)$data[[1]]
       expect_equal(nrow(point.data), ncol(input$object))
       expect_true(all(point.data$size == dot.size))
     }
   }
+  skip_on_ci()
+  expect_plot_images(snapshot.plots)
 })
 
 test_that("plotMetadata preserves exact metadata column names", {
@@ -662,6 +682,11 @@ test_that("plotMetadata adds labels only when show.labels is TRUE", {
     character(1)
   )
   expect_true("GeomLabelRepel" %in% layer.geoms.with.labels)
+  skip_on_ci()
+  expect_plot_images(list(
+    "without-labels.png" = output.without.labels$plots[[1]],
+    "with-labels.png" = output.with.labels$plots[[1]]
+  ))
 })
 
 test_that("plotMetadata applies legend text size and position", {
@@ -676,6 +701,8 @@ test_that("plotMetadata applies legend text size and position", {
 
   expect_identical(plot$theme$legend.position, "bottom")
   expect_equal(plot$theme$legend.text$size, ggplot2::rel(1.5))
+  skip_on_ci()
+  expect_plot_images(list("legend-theme.png" = plot))
 })
 
 test_that("Test Plot Metadata using TEC (Mouse) dataset", {
