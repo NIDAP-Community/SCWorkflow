@@ -233,3 +233,43 @@ test_that("annotation parameters reuse ordered local reference fixtures", {
   }
   expect_identical(reads, 1L)
 })
+
+# Purpose: test the path real users run, where annotateCellTypes() downloads its
+# reference sets from celldex because no local copies are supplied.
+#
+# Why it is separate: every test above passes the pinned local references in
+# local.celldex, so they never reach the download calls in the function. Those
+# calls are untested otherwise, and a celldex change that breaks them would pass.
+#
+# What it checks: one mouse dataset and one human dataset, so all four reference
+# sets are used. It checks structure only. The result has the object and both
+# plots, and the four label columns for the species exist and are not all
+# missing. It compares no exact labels or values, so a celldex data update does
+# not fail it but a change that breaks the function does.
+#
+# When it runs: it needs the network. It is skipped when the celldex server
+# cannot be reached, and on CRAN. CI sets NOT_CRAN, so it runs there.
+test_that("annotateCellTypes runs with live celldex references when none are supplied", {
+  skip_on_cran()
+  skip_if_offline("experimenthub.bioconductor.org")
+
+  expected.columns <- list(
+    Mouse = c("mouseRNAseq_main", "mouseRNAseq", "immgen_main", "immgen"),
+    Human = c("HPCA_main", "HPCA", "BP_encode_main", "BP_encode")
+  )
+  for (dataset in c("TEC", "BRCA")) {
+    parameters <- getParamACT(dataset)
+    parameters$local.celldex <- NULL
+    output <- suppressWarnings(do.call(annotateCellTypes, parameters))
+
+    expect_setequal(names(output), c("object", "plots"))
+    expect_s3_class(output$plots$p1, "ggplot")
+    expect_s3_class(output$plots$p2, "ggplot")
+    for (column in expected.columns[[parameters$species]]) {
+      expect_true(column %in% colnames(output$object@meta.data),
+                  info = paste(dataset, column))
+      expect_false(all(is.na(output$object@meta.data[[column]])),
+                   info = paste(dataset, column))
+    }
+  }
+})
