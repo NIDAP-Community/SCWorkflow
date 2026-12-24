@@ -260,7 +260,22 @@ test_that("annotateCellTypes runs with live celldex references when none are sup
   for (dataset in c("TEC", "BRCA")) {
     parameters <- getParamACT(dataset)
     parameters$local.celldex <- NULL
-    output <- suppressWarnings(do.call(annotateCellTypes, parameters))
+    # Warnings are hidden to keep the output short, but the hub explains a failed
+    # download in them, so they are added to the error message.
+    warnings.seen <- character()
+    output <- withCallingHandlers(
+      tryCatch(
+        do.call(annotateCellTypes, parameters),
+        error = function(error) {
+          stop(paste(c(conditionMessage(error), "Warnings before the error:",
+                       unique(warnings.seen)), collapse = "\n"), call. = FALSE)
+        }
+      ),
+      warning = function(warning) {
+        warnings.seen <<- c(warnings.seen, conditionMessage(warning))
+        invokeRestart("muffleWarning")
+      }
+    )
 
     expect_setequal(names(output), c("object", "plots"))
     expect_s3_class(output$plots$p1, "ggplot")
