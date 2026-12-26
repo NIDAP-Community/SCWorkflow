@@ -33,7 +33,9 @@ Optional resource controls apply to the final check container only:
   SCWORKFLOW_PODMAN_MEMORY       RAM limit, for example 9g; unset uses the VM limit.
   SCWORKFLOW_PODMAN_MEMORY_SWAP  Total RAM plus swap limit, for example 15g.
                                 Requires SCWORKFLOW_PODMAN_MEMORY.
-  SCWORKFLOW_PODMAN_THREADS      BLAS/OpenMP threads; unset preserves image defaults.
+  SCWORKFLOW_PODMAN_THREADS      BLAS/OpenMP threads; unset uses 1, as in CI.
+The check container also sets OPENBLAS_CORETYPE=Haswell, as in CI. This fixes the
+math library kernel, so saved figure data does not depend on the host CPU.
 These do not allocate VM resources or parallelize the test suite. On macOS,
 increase VM resources only after its active containers have finished.
 USAGE
@@ -84,13 +86,16 @@ if [[ -n "${SCWORKFLOW_PODMAN_MEMORY_SWAP:-}" ]]; then
     fail "SCWORKFLOW_PODMAN_MEMORY_SWAP must be a positive size, such as 15g."
   check_resources+=(--memory-swap "$SCWORKFLOW_PODMAN_MEMORY_SWAP")
 fi
+podman_threads="${SCWORKFLOW_PODMAN_THREADS:-1}"
+[[ "$podman_threads" =~ ^[1-9][0-9]*$ ]] ||
+  fail "SCWORKFLOW_PODMAN_THREADS must be a positive integer."
+# Same numeric settings as CI, so saved figure data matches on any host CPU.
+check_resources+=(--env "OPENBLAS_CORETYPE=Haswell"
+                  --env "OPENBLAS_NUM_THREADS=$podman_threads"
+                  --env "OMP_NUM_THREADS=$podman_threads")
 if [[ -n "${SCWORKFLOW_PODMAN_THREADS:-}" ]]; then
-  [[ "$SCWORKFLOW_PODMAN_THREADS" =~ ^[1-9][0-9]*$ ]] ||
-    fail "SCWORKFLOW_PODMAN_THREADS must be a positive integer."
-  check_resources+=(--env "OPENBLAS_NUM_THREADS=$SCWORKFLOW_PODMAN_THREADS"
-                    --env "OMP_NUM_THREADS=$SCWORKFLOW_PODMAN_THREADS"
-                    --env "MKL_NUM_THREADS=$SCWORKFLOW_PODMAN_THREADS"
-                    --env "RCPP_PARALLEL_NUM_THREADS=$SCWORKFLOW_PODMAN_THREADS")
+  check_resources+=(--env "MKL_NUM_THREADS=$podman_threads"
+                    --env "RCPP_PARALLEL_NUM_THREADS=$podman_threads")
 fi
 
 [[ -f "$source_manifest" ]] || fail "Missing CI tool manifest: $source_manifest"
