@@ -28,6 +28,10 @@ test_that("Volcano_Plot runs without errors on valid input", {
       FCcutoff = 1.0
     )
   )
+  expect_plot_data(result$`WT-KO_static`,
+    test_path("_plot-data", "Volcano_Plot", "valid-input.rds"))
+  skip_on_ci()
+  expect_plot_images(list("valid-input.png" = result$`WT-KO_static`))
 })
 
 test_that("Volcano_Plot returns correct structure", {
@@ -67,6 +71,10 @@ test_that("Volcano_Plot returns correct structure", {
   # Check that interactive plot is a plotly object
   interactive_plot_name <- names(result)[grepl("_interactive$", names(result))][1]
   expect_s3_class(result[[interactive_plot_name]], "plotly")
+  expect_plot_data(result[[static_plot_name]],
+    test_path("_plot-data", "Volcano_Plot", "structure.rds"))
+  skip_on_ci()
+  expect_plot_images(list("structure.png" = result[[static_plot_name]]))
 })
 
 test_that("Volcano_Plot handles multiple comparisons correctly", {
@@ -91,6 +99,13 @@ test_that("Volcano_Plot handles multiple comparisons correctly", {
   # Check that we have both static and interactive for each comparison
   expect_equal(sum(grepl("_static$", names(result))), 2)
   expect_equal(sum(grepl("_interactive$", names(result))), 2)
+  expect_plot_data(result[grepl("_static$", names(result))],
+    test_path("_plot-data", "Volcano_Plot", "multiple-comparisons.rds"))
+  skip_on_ci()
+  expect_plot_images(list(
+    "multiple-comparisons-WT-KO.png" = result$`WT-KO_static`,
+    "multiple-comparisons-Treated-Control.png" = result$`Treated-Control_static`
+  ))
 })
 
 test_that("Volcano_Plot handles edge cases", {
@@ -112,6 +127,8 @@ test_that("Volcano_Plot handles edge cases", {
   # Check that the function completed and returned data
   expect_true("data" %in% names(result))
   expect_equal(nrow(result$data), 50)
+  expect_plot_data(result$`WT-KO_static`,
+    test_path("_plot-data", "Volcano_Plot", "zero-p-values.rds"))
   
   # Test with NA values
   deg_data_na <- create_test_deg_data(n_genes = 50)
@@ -135,4 +152,11 @@ test_that("Volcano_Plot handles edge cases", {
   expect_equal(nrow(result_na$data), 50)
   expect_s3_class(result_na$`WT-KO_static`, "ggplot")
   expect_s3_class(result_na$`WT-KO_interactive`, "plotly")
+  expect_plot_data(result_na$`WT-KO_static`,
+    test_path("_plot-data", "Volcano_Plot", "missing-values.rds"))
+  skip_on_ci()
+  expect_plot_images(list(
+    "zero-p-values.png" = result$`WT-KO_static`,
+    "missing-values.png" = result_na$`WT-KO_static`
+  ))
 })

@@ -22,11 +22,12 @@ testRawDataIsolated <- function(desc, code) {
       function(test_file, helper_file, package_path, source_package, desc) {
         library(testthat)
         if (source_package) {
-          pkgload::load_all(package_path, quiet = TRUE)
+          pkgload::load_all(package_path, helpers = FALSE, quiet = TRUE)
         } else {
           library(SCWorkflow)
         }
         test_env <- new.env(parent = asNamespace("SCWorkflow"))
+        sys.source(file.path(dirname(helper_file), "helper-plot-data.R"), envir = test_env)
         sys.source(helper_file, envir = test_env)
         results <- testthat::test_file(
           test_file, package = "SCWorkflow", env = test_env,

@@ -23,6 +23,8 @@ for (data in c(
       # plot slot contains data
       expect_true(object.size(combine.renormalize.out$plots) > 0)
 
+      expect_composed_plot_data(combine.renormalize.out$plots$TSNE,
+        test_path("_plot-data", "Combine_and_Normalize", paste0(data, "_Standard_TSNE.rds")))
       skip_on_ci()
       expect_snapshot_file(
         .drawFig(combine.renormalize.out$plots$TSNE),
@@ -64,6 +66,8 @@ for (data in c('NSCLC_Multi')) {
       expect_true(object.size(combine.renormalize.out$plots) > 0)
       expect_true(object.size(combine.renormalize.out$plots$`CITEseq UMAP`) > 0)
       
+      expect_composed_plot_data(combine.renormalize.out$plots$TSNE,
+        test_path("_plot-data", "Combine_and_Normalize", paste0(data, "_Standard_TSNE.rds")))
       skip_on_ci()
       expect_snapshot_file(
         .drawFig(combine.renormalize.out$plots$TSNE),
@@ -103,6 +107,8 @@ for (data in c('TEC')) {
       # plot slot contains data
       expect_true(object.size(combine.renormalize.out$plots) > 0)
 
+      expect_composed_plot_data(combine.renormalize.out$plots$TSNE,
+        test_path("_plot-data", "Combine_and_Normalize", paste0(data, "_only.var.genes_TSNE.rds")))
       skip_on_ci()
       expect_snapshot_file(
         .drawFig(combine.renormalize.out$plots$TSNE),
@@ -141,6 +147,8 @@ for (data in c('TEC')) {
       # plot slot contains data
       expect_true(object.size(combine.renormalize.out$plots) > 0)
 
+      expect_composed_plot_data(combine.renormalize.out$plots$TSNE,
+        test_path("_plot-data", "Combine_and_Normalize", paste0(data, "_SCTlevel_TSNE.rds")))
       skip_on_ci()
       expect_snapshot_file(
         .drawFig(combine.renormalize.out$plots$TSNE),
@@ -182,6 +190,8 @@ for (data in c('TEC')) {
           unique(combine.renormalize.out$object@meta.data$orig.ident)
                   )
       
+      expect_composed_plot_data(combine.renormalize.out$plots$TSNE,
+        test_path("_plot-data", "Combine_and_Normalize", paste0(data, "_exclude.sample_TSNE.rds")))
       skip_on_ci()
       expect_snapshot_file(
         .drawFig(combine.renormalize.out$plots$TSNE),
@@ -219,6 +229,8 @@ for (data in c('TEC')) {
              # plot slot contains data
              expect_true(object.size(combine.renormalize.out$plots) > 0)
              
+             expect_composed_plot_data(combine.renormalize.out$plots$TSNE,
+               test_path("_plot-data", "Combine_and_Normalize", paste0(data, "_selection.method_TSNE.rds")))
              skip_on_ci()
              expect_snapshot_file(
                .drawFig(combine.renormalize.out$plots$TSNE),
@@ -271,6 +283,16 @@ for (data in c('TEC')) {
              expect_true(
                object.size(combine.renormalize.out$plots$JackStraw) > 0)
              
+             expect_plot_data(combine.renormalize.out$plots$`Elbow Plot Individual`,
+               test_path("_plot-data", "Combine_and_Normalize", "TEC_SelectPCsPlot_Elbow_Individual.rds"))
+             expect_composed_plot_data(combine.renormalize.out$plots$TSNE,
+               test_path("_plot-data", "Combine_and_Normalize", paste0(data, "_SelectPCsPlot_TSNE.rds")))
+             expect_composed_plot_data(combine.renormalize.out$plots$`Elbow Plot`,
+               test_path("_plot-data", "Combine_and_Normalize", paste0(data, "_SelectPCsPlot_Elbow.rds")))
+             expect_composed_plot_data(combine.renormalize.out$plots$JackStraw,
+               test_path("_plot-data", "Combine_and_Normalize", paste0(data, "_SelectPCsPlot_JackStraw.rds")))
+             expect_composed_plot_data(combine.renormalize.out$plots$`Regression Plots`[[1]],
+               test_path("_plot-data", "Combine_and_Normalize", paste0(data, "_SelectPCsPlot_PCAreg.rds")))
              skip_on_ci()
              expect_snapshot_file(
                .drawFig(combine.renormalize.out$plots$TSNE),

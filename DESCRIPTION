@@ -111,7 +111,8 @@ Suggests:
     testthat (>= 3.0.0),
     TrajectoryUtils,
     TSCAN,
-    usethis
+    usethis,
+    withr
 VignetteBuilder: 
     knitr
 Config/Needs/dev: cffr, covr, goodpractice, here, lintr, pkgdown,

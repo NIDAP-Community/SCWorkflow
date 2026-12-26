@@ -130,8 +130,10 @@ sure the package still passes R CMD check.
 ### Test fixtures
 
 Test datasets are published as versioned data assets in the
-[test-fixtures-v1 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v1).
+[test-fixtures-v2 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v2).
 They are not tracked by Git or included in package source archives.
+The bundle includes four frozen celldex reference datasets for offline
+annotation tests.
 
 Test fixtures are restored automatically when tests run. The first restore
 requires internet access and the `piggyback` test dependency; verified local
@@ -140,6 +142,35 @@ fixtures can be reused offline. Do not add fixture files or archives to Git.
 See the [advanced testing and CI guidance](copilot-instructions.md#test-fixture-releases)
 for fixture releases, offline setup, local Podman resources, and maintenance
 of pinned CI packages.
+
+### Figure tests
+
+Tests check a figure in two ways.
+
+- **Data check.** The test compares the data behind the figure with a small
+  saved file in `tests/testthat/_plot-data/`. These files are tracked in Git and
+  the check runs everywhere, including CI. Use `expect_plot_data()`,
+  `expect_composed_plot_data()`, `expect_plotly_plot_data()` or
+  `expect_heatmap_plot_data()`, which are defined in
+  `tests/testthat/helper-plot-data.R`.
+- **Image check.** The test draws the figure and compares it with an image in
+  `tests/testthat/_snaps/`. This lets you see a change to a figure by eye while
+  you work. The images are not tracked in Git and CI skips these checks. Put
+  `skip_on_ci()` after the data checks and any other expectations, then call
+  `expect_plot_images()` at the end of the test so the skip hides nothing else.
+
+To follow figure changes on your machine:
+
+1. On a branch you trust, such as an up to date `DEV`, run the tests once. Each
+   image is recorded as your baseline.
+2. After you change code, run the tests again. A figure that changed fails the
+   test and writes a file ending in `.new.png` next to its baseline.
+3. Look at the difference with `testthat::snapshot_review()`. If the change is
+   intended, keep it with `testthat::snapshot_accept()`.
+
+Images reflect your own package versions, so a difference can come from a
+different environment and not from your change. Delete the images in
+`tests/testthat/_snaps/` to record new baselines.
 
 ### Commit and push your changes
 

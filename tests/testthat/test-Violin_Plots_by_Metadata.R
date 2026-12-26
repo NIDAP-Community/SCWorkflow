@@ -3,13 +3,14 @@ test_that("Violin plot works for TEC data", {
   
   violin_test = do.call(violinPlot, tec.data)
   
+  expect_setequal(any(grepl("ggplot", class(violin_test$plots))), TRUE)
+  expect_plot_data(violin_test$plots,
+                   test_path("_plot-data", "Violin_Plots_by_Metadata", "tec_violin.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawViolin(violin_test$plots),
     "tec_violin.png"
   )
-  
-  expect_setequal(any(grepl("ggplot", class(violin_test$plots))), TRUE)
   
 })
 
@@ -18,14 +19,14 @@ test_that("Violin plot works for Chariou data", {
 
   violin_test = do.call(violinPlot, chariou.data)
 
+  expect_setequal(any(grepl("ggplot", class(violin_test$plots))), TRUE)
+  expect_plot_data(violin_test$plots,
+                   test_path("_plot-data", "Violin_Plots_by_Metadata", "chariou_violin.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawViolin(violin_test$plots),
     "chariou_violin.png"
   )
-
-  
-  expect_setequal(any(grepl("ggplot", class(violin_test$plots))), TRUE)
 
 })
 
@@ -66,14 +67,14 @@ test_that("Violin plot works for NSCLC_Single data", {
 
   violin_test = do.call(violinPlot, NSCLC_Single)
 
+  expect_setequal(any(grepl("ggplot", class(violin_test$plots))), TRUE)
+  expect_plot_data(violin_test$plots,
+                   test_path("_plot-data", "Violin_Plots_by_Metadata", "NSCLC_Single_violin.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawViolin(violin_test$plots),
     "NSCLC_Single_violin.png"
   )
-
-  
-  expect_setequal(any(grepl("ggplot", class(violin_test$plots))), TRUE)
 
 })
 
@@ -82,14 +83,14 @@ test_that("Violin plot works for nsclc.multi data", {
 
   violin_test = do.call(violinPlot, nsclc.multi)
 
+  expect_setequal(any(grepl("ggplot", class(violin_test$plots))), TRUE)
+  expect_plot_data(violin_test$plots,
+                   test_path("_plot-data", "Violin_Plots_by_Metadata", "nsclc_multi_violin.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawViolin(violin_test$plots),
     "nsclc_multi_violin.png"
   )
-
-  
-  expect_setequal(any(grepl("ggplot", class(violin_test$plots))), TRUE)
 
 })
 
@@ -98,14 +99,14 @@ test_that("Violin plot works for brca data", {
 
   violin_test = do.call(violinPlot, brca)
 
+  expect_setequal(any(grepl("ggplot", class(violin_test$plots))), TRUE)
+  expect_plot_data(violin_test$plots,
+                   test_path("_plot-data", "Violin_Plots_by_Metadata", "brca_violin.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawViolin(violin_test$plots),
     "brca_violin.png"
   )
-
-  
-  expect_setequal(any(grepl("ggplot", class(violin_test$plots))), TRUE)
 
 })
 

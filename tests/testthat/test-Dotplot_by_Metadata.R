@@ -6,6 +6,8 @@ test_that("dotplot run with normal parameters - TEC Data", {
   expected.elements <- c("plots","data")
   expect_setequal(names(output), expected.elements)
 
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Dotplot_by_Metadata", "TEC_dotplot.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawDotPng(output$plot),
@@ -22,6 +24,8 @@ test_that("dotplot run with reversed axes - TEC Data", {
   expected.elements <- c("plots","data")
   expect_setequal(names(output), expected.elements)
   
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Dotplot_by_Metadata", "TEC_dotplot_reversed.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawDotPng(output$plot),
@@ -38,6 +42,8 @@ test_that("dotplot run with different color - TEC Data", {
   expected.elements <- c("plots","data")
   expect_setequal(names(output), expected.elements)
 
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Dotplot_by_Metadata", "TEC_dotplot_red.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawDotPng(output$plot),
@@ -48,8 +54,12 @@ test_that("dotplot run with different color - TEC Data", {
 test_that("dotplot run with warning for fewer categories - TEC Data", {
   tec.data <- getParamDP("TEC")
   tec.data$cells <- c(0, 1, 2, 3, 4, 5, 6)
-  expect_warning(do.call(dotPlotMet, tec.data),
+  expect_warning(output <- do.call(dotPlotMet, tec.data),
                  "^There are")
+  expect_plot_data(output$plots,
+    test_path("_plot-data", "Dotplot_by_Metadata", "TEC_dotplot_fewer_categories.rds"))
+  skip_on_ci()
+  expect_snapshot_file(.drawDotPng(output$plot), "TEC_dotplot_fewer_categories.png")
 })
 
 test_that("dotplot run with error for non-matched category - TEC Data", {
@@ -67,10 +77,14 @@ test_that("dotplot run with warning for duplicate genes", {
   tec.data <- tec.data
   tec.data$markers <- c("Map7", tec.data$markers)
   expect_warning(
-    do.call(dotPlotMet, tec.data),
+    output <- do.call(dotPlotMet, tec.data),
     fixed = TRUE,
     "The following duplicate genes were removed: Map7"
   )
+  expect_plot_data(output$plots,
+    test_path("_plot-data", "Dotplot_by_Metadata", "TEC_dotplot_duplicate_genes.rds"))
+  skip_on_ci()
+  expect_snapshot_file(.drawDotPng(output$plot), "TEC_dotplot_duplicate_genes.png")
 })
 
 test_that("dotplot run with warning for missing genes", {
@@ -78,9 +92,13 @@ test_that("dotplot run with warning for missing genes", {
   tec.data <- tec.data
   tec.data$markers <- c("Adgre1", "Ccr2", tec.data$markers)
   expect_warning(
-    do.call(dotPlotMet, tec.data),
+    output <- do.call(dotPlotMet, tec.data),
     "^There are "
   )
+  expect_plot_data(output$plots,
+    test_path("_plot-data", "Dotplot_by_Metadata", "TEC_dotplot_missing_genes.rds"))
+  skip_on_ci()
+  expect_snapshot_file(.drawDotPng(output$plot), "TEC_dotplot_missing_genes.png")
 
   #Full message:
   #There are 2 gene(s) absent from dataset:'Adgre1', 'Ccr2'.
@@ -105,6 +123,8 @@ test_that("dotplot produced and contingency table returned - Chariou Data", {
   expected.elements <- c("plots","data")
   expect_setequal(names(output), expected.elements)
   
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Dotplot_by_Metadata", "Chariou_dotplot.rds"))
   skip_on_ci()
   expect_snapshot_file(
       .drawDotPng(output$plot),
@@ -121,6 +141,8 @@ test_that("dotplot produced and contingency table returned - NSCLC_Single Data",
         expected.elements <- c("plots","data")
         expect_setequal(names(output), expected.elements)
 
+        expect_plot_data(output$plots,
+             test_path("_plot-data", "Dotplot_by_Metadata", "NSCLC_Single_dotplot.rds"))
         skip_on_ci()
         expect_snapshot_file(
           .drawDotPng(output$plot),
@@ -138,6 +160,8 @@ test_that("dotplot produced and contingency table returned - NSCLC-multi Data",
       expected.elements <- c("plots","data")
       expect_setequal(names(output), expected.elements)
 
+      expect_plot_data(output$plots,
+               test_path("_plot-data", "Dotplot_by_Metadata", "nsclc-multi_dotplot.rds"))
       skip_on_ci()
       expect_snapshot_file(
         .drawDotPng(output$plot),
@@ -154,6 +178,8 @@ test_that("dotplot produced and contingency table returned - BRCA Data", {
   expected.elements <- c("plots","data")
   expect_setequal(names(output), expected.elements)
 
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Dotplot_by_Metadata", "brca_dotplot.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawDotPng(output$plot),
