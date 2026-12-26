@@ -203,6 +203,9 @@ test_that("Annotate_Cell_Types run with normal parameters - BRCA Data", {
   expect_snapshot_file(file.path(tempdir(), "BRCA_annotateCellTypes.p2.png"), "BRCA_annotateCellTypes.p2.png")
 })
 
+# Checks the test helper getParamACT(), not annotateCellTypes(). With a stand-in
+# for the reference file, it confirms that every dataset gets the pinned references
+# in the order the function expects, and that the file is read only once.
 test_that("annotation parameters reuse ordered local reference fixtures", {
   references <- list(HPCA = "hpca", BlueprintEncode = "blueprint",
                      MouseRNAseq = "mouse", ImmGen = "immgen")
