@@ -11,6 +11,22 @@ test_that("plot-data comparisons preserve data and detect changed measurements",
   expect_failure(expect_plot_data(plot, baseline))
 })
 
+test_that("baselines are written, not compared, when SCWORKFLOW_UPDATE_BASELINES is true", {
+  plot <- ggplot2::ggplot(data.frame(x = 1:3, y = 1:3), ggplot2::aes(x, y)) +
+    ggplot2::geom_point()
+  baseline <- file.path(tempfile(), "new", "plot.rds")
+  expect_error(expect_plot_data(plot, baseline), "Missing plot-data baseline", fixed = TRUE)
+  withr::local_envvar(SCWORKFLOW_UPDATE_BASELINES = "true")
+  expect_silent(expect_plot_data(plot, baseline))
+  expect_identical(readRDS(baseline), ggplot_layer_data(plot))
+  plot$data$y <- plot$data$y + 1
+  expect_silent(expect_plot_data(plot, baseline))
+  expect_identical(readRDS(baseline), ggplot_layer_data(plot))
+  expect_error(expect_plot_data(plot, NA_character_), "single file path", fixed = TRUE)
+  withr::local_envvar(SCWORKFLOW_UPDATE_BASELINES = "")
+  expect_silent(expect_plot_data(plot, baseline))
+})
+
 test_that("plot-data comparisons reject missing baselines and detect missing columns", {
   plot <- ggplot2::ggplot(data.frame(x = 1:3, y = 1:3), ggplot2::aes(x, y)) +
     ggplot2::geom_point()

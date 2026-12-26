@@ -17,17 +17,38 @@ ggplot_layer_data <- function(plot) {
   data
 }
 
-expect_plot_data <- function(plot, baseline) {
+update_baselines <- function() {
+  identical(Sys.getenv("SCWORKFLOW_UPDATE_BASELINES"), "true")
+}
+
+# Checks the baseline path. A missing file is an error unless baselines are being
+# updated, so a new baseline can be created.
+check_baseline_path <- function(baseline, label) {
   if (!is.character(baseline) || length(baseline) != 1L ||
       is.na(baseline) || !nzchar(baseline)) {
     stop("baseline must be a single file path.")
   }
-  if (!file.exists(baseline)) {
-    stop("Missing plot-data baseline: ", baseline)
+  if (!update_baselines() && !file.exists(baseline)) {
+    stop("Missing ", label, " baseline: ", baseline)
   }
-  actual <- ggplot_layer_data(plot)
+}
+
+# Compares the data with its baseline. With SCWORKFLOW_UPDATE_BASELINES=true it
+# writes the baseline instead. Update baselines in the CI image with the same
+# OPENBLAS_CORETYPE and thread settings as CI, see CONTRIBUTING.md.
+expect_baseline_equal <- function(actual, baseline) {
+  if (update_baselines()) {
+    dir.create(dirname(baseline), recursive = TRUE, showWarnings = FALSE)
+    saveRDS(actual, baseline, compress = "xz")
+    return(invisible(actual))
+  }
   testthat::expect_equal(actual, readRDS(baseline), info = basename(baseline))
   invisible(actual)
+}
+
+expect_plot_data <- function(plot, baseline) {
+  check_baseline_path(baseline, "plot-data")
+  expect_baseline_equal(ggplot_layer_data(plot), baseline)
 }
 
 composed_plot_data <- function(plot) {
@@ -90,16 +111,8 @@ composed_plot_data <- function(plot) {
 }
 
 expect_composed_plot_data <- function(plot, baseline) {
-  if (!is.character(baseline) || length(baseline) != 1L ||
-      is.na(baseline) || !nzchar(baseline)) {
-    stop("baseline must be a single file path.")
-  }
-  if (!file.exists(baseline)) {
-    stop("Missing composed-plot baseline: ", baseline)
-  }
-  actual <- composed_plot_data(plot)
-  testthat::expect_equal(actual, readRDS(baseline), info = basename(baseline))
-  invisible(actual)
+  check_baseline_path(baseline, "composed-plot")
+  expect_baseline_equal(composed_plot_data(plot), baseline)
 }
 
 plotly_plot_data <- function(plot) {
@@ -116,16 +129,8 @@ plotly_plot_data <- function(plot) {
 }
 
 expect_plotly_plot_data <- function(plot, baseline) {
-  if (!is.character(baseline) || length(baseline) != 1L ||
-      is.na(baseline) || !nzchar(baseline)) {
-    stop("baseline must be a single file path.")
-  }
-  if (!file.exists(baseline)) {
-    stop("Missing Plotly baseline: ", baseline)
-  }
-  actual <- plotly_plot_data(plot)
-  testthat::expect_equal(actual, readRDS(baseline), info = basename(baseline))
-  invisible(actual)
+  check_baseline_path(baseline, "Plotly")
+  expect_baseline_equal(plotly_plot_data(plot), baseline)
 }
 
 heatmap_plot_data <- function(plot) {
@@ -146,16 +151,8 @@ heatmap_plot_data <- function(plot) {
 }
 
 expect_heatmap_plot_data <- function(plot, baseline) {
-  if (!is.character(baseline) || length(baseline) != 1L ||
-      is.na(baseline) || !nzchar(baseline)) {
-    stop("baseline must be a single file path.")
-  }
-  if (!file.exists(baseline)) {
-    stop("Missing heatmap baseline: ", baseline)
-  }
-  actual <- heatmap_plot_data(plot)
-  testthat::expect_equal(actual, readRDS(baseline), info = basename(baseline))
-  invisible(actual)
+  check_baseline_path(baseline, "heatmap")
+  expect_baseline_equal(heatmap_plot_data(plot), baseline)
 }
 
 # Local-only visual check. Call it after skip_on_ci(), at the end of a test, so

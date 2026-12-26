@@ -172,6 +172,29 @@ Images reflect your own package versions, so a difference can come from a
 different environment and not from your change. Delete the images in
 `tests/testthat/_snaps/` to record new baselines.
 
+#### Updating data baselines
+
+When you change a figure on purpose, its data check fails until you replace the
+saved file in `tests/testthat/_plot-data/`. To write the files instead of
+comparing, run the tests with `SCWORKFLOW_UPDATE_BASELINES=true`. Then review the
+changed files with `git diff --stat` and commit them.
+
+Make the baselines in the CI image, because they depend on the package versions
+there, and set the same math library settings that CI uses:
+
+```
+OPENBLAS_CORETYPE=Haswell
+OPENBLAS_NUM_THREADS=1
+OMP_NUM_THREADS=1
+```
+
+The tests that recompute a tSNE or UMAP need these settings. The math library
+picks a different kernel on different CPUs, and a different number of threads
+adds up numbers in a different order. The results differ by about 1e-14, and tSNE
+amplifies that into a visibly different figure. Without the settings, a baseline
+made on your machine can fail on CI, and so can a run with more threads. The CI
+workflows and `.github/scripts/check-r-package-podman.sh` set them for you.
+
 ### Commit and push your changes
 
 If you're not sure how often you should commit or what your commits should
