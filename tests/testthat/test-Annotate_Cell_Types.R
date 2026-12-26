@@ -247,10 +247,15 @@ test_that("annotation parameters reuse ordered local reference fixtures", {
 # missing. It compares no exact labels or values, so a celldex data update does
 # not fail it but a change that breaks the function does.
 #
-# When it runs: it needs the network. It is skipped when the celldex server
-# cannot be reached, and on CRAN. CI sets NOT_CRAN, so it runs there.
+# When it runs: locally only. It needs the network and is skipped when the celldex
+# server cannot be reached, and on CRAN. It is skipped on CI because the data host
+# for the mouse reference, mghp.osn.xsede.org, presents a certificate signed by
+# NIH's own authority, which the CI image and GitHub runners do not trust. The
+# download then fails with "self signed certificate in certificate chain". On a
+# machine that trusts that authority, such as an NIH managed laptop, it runs.
 test_that("annotateCellTypes runs with live celldex references when none are supplied", {
   skip_on_cran()
+  skip_on_ci()
   skip_if_offline("experimenthub.bioconductor.org")
 
   expected.columns <- list(
