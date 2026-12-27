@@ -73,13 +73,13 @@ test_that("Blank sample name column uses all samples", {
   expect_setequal(names(output), expected.elements)
   expect_true(ncol(output$object) > 0)
   expect_plot_data(output$plots$plot1,
-                   test_path("_plot-data", "Filter_Seurat_Object_by_Metadata", "Chariou_fsobm.allsamples.plot1.rds"))
+                   test_path("_plot-data", "Filter_Seurat_Object_by_Metadata", "Chariou_fsobm.all.plot1.rds"))
   expect_plot_data(output$plots$plot2,
-                   test_path("_plot-data", "Filter_Seurat_Object_by_Metadata", "Chariou_fsobm.allsamples.plot2.rds"))
+                   test_path("_plot-data", "Filter_Seurat_Object_by_Metadata", "Chariou_fsobm.all.plot2.rds"))
   skip_on_ci()
   expect_plot_images(list(
-    "Chariou_fsobm.allsamples.plot1.png" = output$plots$plot1,
-    "Chariou_fsobm.allsamples.plot2.png" = output$plots$plot2
+    "Chariou_fsobm.all.plot1.png" = output$plots$plot1,
+    "Chariou_fsobm.all.plot2.png" = output$plots$plot2
   ))
 })
 
