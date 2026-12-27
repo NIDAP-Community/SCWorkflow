@@ -130,10 +130,11 @@ sure the package still passes R CMD check.
 ### Test fixtures
 
 Test datasets are published as versioned data assets in the
-[test-fixtures-v2 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v2).
+[test-fixtures-v3 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v3).
 They are not tracked by Git or included in package source archives.
 The bundle includes four frozen celldex reference datasets for offline
-annotation tests.
+annotation tests. The Chariou raw files hold diverse T cell receptor data, 200
+cells per sample, for the Raw Data tests.
 
 Test fixtures are restored automatically when tests run. The first restore
 requires internet access and the `piggyback` test dependency; verified local

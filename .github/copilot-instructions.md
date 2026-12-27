@@ -82,7 +82,7 @@ devtools::test(filter = "Process_Raw_Data")
 
 All files from `tests/testthat/fixtures/`, including previously untracked RDS
 and metadata files, are hosted in the versioned
-[test-fixtures-v2 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v2).
+[test-fixtures-v3 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v3).
 They are not tracked by Git or included in package source archives.
 `tests/fixture-bundle.json` pins the release tag, asset name, archive size and
 SHA-256, and the relative path, size, and SHA-256 of every fixture file.
