@@ -8,20 +8,20 @@ test_that("Test Recluster with TEC (Mouse) dataset.", {
   output <- do.call(reclusterSeuratObject, input)
   
   ## Compare new plot to old plot.
+  expect_type(output,"list")
+  expected.elements = c("object", "plots")
+  expect_setequal(names(output), expected.elements)
+  expect_composed_plot_data(output$plots,
+    test_path("_plot-data", "Recluster_Seurat_Object", "TEC_reclusterSO.rds"))
+  skip_on_ci()
+  plot.file <- tempfile(fileext = ".png")
   ggsave(
-    "output/TEC_reclusterSO.png",
+    plot.file,
     output$plots,
     width = 10,
     height = 10
   )
-  if (!nzchar(Sys.getenv("CI"))) {
-    expect_snapshot_file("output/TEC_reclusterSO.png")
-  }
-  
-  ## Compare results.
-  expect_type(output,"list")
-  expected.elements = c("object", "plots")
-  expect_setequal(names(output), expected.elements) 
+  expect_snapshot_file(plot.file, "TEC_reclusterSO.png")
   }
 )
 
@@ -38,20 +38,20 @@ test_that("Test Recluster with TEC (Mouse) dataset & UMAP.", {
   output <- do.call(reclusterSeuratObject, input)
   
   ## Compare new plot to old plot.
+  expect_type(output,"list")
+  expected.elements = c("object", "plots")
+  expect_setequal(names(output), expected.elements)
+  expect_composed_plot_data(output$plots,
+    test_path("_plot-data", "Recluster_Seurat_Object", "TEC_reclusterSO_umap.rds"))
+  skip_on_ci()
+  plot.file <- tempfile(fileext = ".png")
   ggsave(
-    "output/TEC_reclusterSO_umap.png",
+    plot.file,
     output$plots,
     width = 10,
     height = 10
   )
-  if (!nzchar(Sys.getenv("CI"))) {
-    expect_snapshot_file("output/TEC_reclusterSO_umap.png")
-  }
-  
-  ## Compare results.
-  expect_type(output,"list")
-  expected.elements = c("object", "plots")
-  expect_setequal(names(output), expected.elements) 
+  expect_snapshot_file(plot.file, "TEC_reclusterSO_umap.png")
   }
 )
 
@@ -75,26 +75,26 @@ test_that("Test Recluster with Chariou (Mouse) dataset.", {
   output <- do.call(reclusterSeuratObject, input)
   
   ## Compare new plot to old plot.
-  ggsave(
-    "output/Chariou_reclusterSO.png",
-    output$plots,
-    width = 10,
-    height = 10
-  )
-  if (!nzchar(Sys.getenv("CI"))) {
-    expect_snapshot_file("output/Chariou_reclusterSO.png")
-  }
-  
-  ## Compare results.
   expect_type(output,"list")
   expected.elements = c("object", "plots")
-  expect_setequal(names(output), expected.elements) 
+  expect_setequal(names(output), expected.elements)
   expect_true(all(preserved.names %in% colnames(output$object@meta.data)))
   expect_equal(output$object@meta.data[, preserved.names, drop = FALSE], preserved.metadata)
   expect_equal(
     output$object@meta.data[["old_SCT_snn_res.3.0"]],
     preserved.metadata[["old_SCT_snn_res.3.0"]]
   )
+  expect_composed_plot_data(output$plots,
+    test_path("_plot-data", "Recluster_Seurat_Object", "Chariou_reclusterSO.rds"))
+  skip_on_ci()
+  plot.file <- tempfile(fileext = ".png")
+  ggsave(
+    plot.file,
+    output$plots,
+    width = 10,
+    height = 10
+  )
+  expect_snapshot_file(plot.file, "Chariou_reclusterSO.png")
   }
 )
 
@@ -492,20 +492,20 @@ test_that("Test Recluster with NSCLC_Single (Human) dataset.", {
   output <- do.call(reclusterSeuratObject, input)
   
   ## Compare new plot to old plot.
+  expect_type(output,"list")
+  expected.elements = c("object", "plots")
+  expect_setequal(names(output), expected.elements)
+  expect_composed_plot_data(output$plots,
+    test_path("_plot-data", "Recluster_Seurat_Object", "NSCLC_Single_reclusterSO.rds"))
+  skip_on_ci()
+  plot.file <- tempfile(fileext = ".png")
   ggsave(
-    "output/NSCLC_Single_reclusterSO.png",
+    plot.file,
     output$plots,
     width = 10,
     height = 10
   )
-  if (!nzchar(Sys.getenv("CI"))) {
-    expect_snapshot_file("output/NSCLC_Single_reclusterSO.png")
-  }
-  
-  ## Compare results.
-  expect_type(output,"list")
-  expected.elements = c("object", "plots")
-  expect_setequal(names(output), expected.elements) 
+  expect_snapshot_file(plot.file, "NSCLC_Single_reclusterSO.png")
   }
 )
 
@@ -519,20 +519,20 @@ test_that("Test Recluster with NSCLCMulti (Human) dataset.", {
   output <- do.call(reclusterSeuratObject, input)
   
   ## Compare new plot to old plot.
+  expect_type(output,"list")
+  expected.elements = c("object", "plots")
+  expect_setequal(names(output), expected.elements)
+  expect_composed_plot_data(output$plots,
+    test_path("_plot-data", "Recluster_Seurat_Object", "NSCLCMulti_reclusterSO.rds"))
+  skip_on_ci()
+  plot.file <- tempfile(fileext = ".png")
   ggsave(
-    "output/NSCLCMulti_reclusterSO.png",
+    plot.file,
     output$plots,
     width = 10,
     height = 10
   )
-  if (!nzchar(Sys.getenv("CI"))) {
-    expect_snapshot_file("output/NSCLCMulti_reclusterSO.png")
-  }
-  
-  ## Compare results.
-  expect_type(output,"list")
-  expected.elements = c("object", "plots")
-  expect_setequal(names(output), expected.elements) 
+  expect_snapshot_file(plot.file, "NSCLCMulti_reclusterSO.png")
   }
 )
 
@@ -546,19 +546,19 @@ test_that("Test Recluster with BRCA (Human) dataset.", {
   output <- do.call(reclusterSeuratObject, input)
   
   ## Compare new plot to old plot.
+  expect_type(output,"list")
+  expected.elements = c("object", "plots")
+  expect_setequal(names(output), expected.elements)
+  expect_composed_plot_data(output$plots,
+    test_path("_plot-data", "Recluster_Seurat_Object", "BRCA_reclusterSO.rds"))
+  skip_on_ci()
+  plot.file <- tempfile(fileext = ".png")
   ggsave(
-    "output/BRCA_reclusterSO.png",
+    plot.file,
     output$plots,
     width = 10,
     height = 10
   )
-  if (!nzchar(Sys.getenv("CI"))) {
-    expect_snapshot_file("output/BRCA_reclusterSO.png")
-  }
-  
-  ## Compare results.
-  expect_type(output,"list")
-  expected.elements = c("object", "plots")
-  expect_setequal(names(output), expected.elements) 
+  expect_snapshot_file(plot.file, "BRCA_reclusterSO.png")
   }
 )

@@ -27,6 +27,11 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
       NOT_CRAN: "true"
+      # Fix the math library kernel and threads so saved figure data does not
+      # depend on the runner CPU. tSNE amplifies tiny numeric differences.
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -101,6 +106,9 @@ jobs:
       image: rfinney/rs413s@sha256:7cb32eaac452ad32abb34e9a9e3edb42590e4dfcf696caeb72bb375a5b3c83cf
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
     steps:
       - uses: actions/checkout@v4
       - name: Set up NIDAP coverage environment

@@ -10,6 +10,8 @@ test_that("Run Name clusters with default parameters - TEC data", {
   expect_equal(length(setdiff(expected.elements, names(output))), 0)
   expect_equal(sort(unique(newclus)), sort(input$cluster.identities.table$NewClusterNames))
   
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Name_Clusters_by_Enriched_Cell_Type", "TEC_clusters.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawpng(output$plots),
@@ -49,6 +51,8 @@ test_that("Run Name clusters with ordering celltypes", {
 
   output <- do.call(nameClusters, input)
 
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Name_Clusters_by_Enriched_Cell_Type", "TEC_clusters_ordered.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawpng(output$plots),
@@ -74,6 +78,8 @@ test_that("Run Name clusters with ordering warning missing some celltypes", {
   expect_warning(output <- do.call(nameClusters, input),
                  "^Some factors were not included in the list")
 
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Name_Clusters_by_Enriched_Cell_Type", "TEC_clusters_missing.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawpng(output$plots),
@@ -101,6 +107,9 @@ test_that("Run Name clusters with ordering warning adding unknown celltypes",
             )
             expect_warning(output <- do.call(nameClusters, input),
                            "^Some factors are not in data")
+            expect_plot_data(output$plots,
+                             test_path("_plot-data", "Name_Clusters_by_Enriched_Cell_Type", "TEC_clusters_missing2.rds"))
+            skip_on_ci()
             expect_snapshot_file(
               .drawpng(output$plots),
               "TEC_clusters_missing2.png"
@@ -120,6 +129,8 @@ test_that("Run Name clusters with default parameters - Chariou", {
   expect_s4_class(output$object, "Seurat")
   expect_equal(length(setdiff(expected.elements, names(output))), 0)
 
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Name_Clusters_by_Enriched_Cell_Type", "Chariou_clusters.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawpng(output$plots),
@@ -140,6 +151,8 @@ test_that("Run Name clusters with default parameters - NSCLC_Single", {
   expect_s4_class(output$object, "Seurat")
   expect_equal(length(setdiff(expected.elements, names(output))), 0)
 
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Name_Clusters_by_Enriched_Cell_Type", "NSCLC_single_clusters.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawpng(output$plots),
@@ -160,6 +173,8 @@ test_that("Run Name clusters with default parameters - NSCLC multi", {
   expect_s4_class(output$object, "Seurat")
   expect_equal(length(setdiff(expected.elements, names(output))), 0)
 
+  expect_plot_data(output$plots,
+                   test_path("_plot-data", "Name_Clusters_by_Enriched_Cell_Type", "NSCLC_multi_clusters.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawpng(output$plots),

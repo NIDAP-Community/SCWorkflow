@@ -7,4 +7,9 @@ local({
 	source(file.path(tests, "setup-fixtures.R"), local = TRUE)
 	scworkflow_setup_fixtures(root = file.path(tests, ".."),
 														fixtures = file.path(tests, "testthat", "fixtures"))
+
+	dir.create("output", showWarnings = FALSE)
+	if (!dir.exists("output")) {
+		stop("Cannot create the test snapshot output directory: output")
+	}
 })

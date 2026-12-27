@@ -6,6 +6,12 @@ test_that("Test Dual labeling TEC Data", {
   expect_setequal(names(output), expected.elements)
   expect_length(output$plots$tsne, 6)
   
+  expect_composed_plot_data(output$plots$tsne,
+    test_path("_plot-data", "Dual_Labeling", "TEC_duallabel.rds"))
+  expect_composed_plot_data(output$plots$densityHM,
+    test_path("_plot-data", "Dual_Labeling", "TEC_duallabelDensity.rds"))
+  expect_composed_plot_data(output$data$plot_table,
+    test_path("_plot-data", "Dual_Labeling", "TEC_dualtable.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawdualplot(output$plots$tsne),
@@ -37,6 +43,8 @@ test_that("Dual labeling with umap", {
   expect_setequal(names(output), expected.elements)
   expect_length(output$plots$umap, 6)
 
+  expect_composed_plot_data(output$plots$umap,
+    test_path("_plot-data", "Dual_Labeling", "umap_duallabel.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawdualplot(output$plots$umap),
@@ -53,6 +61,12 @@ test_that("Test Dual labeling Chariou Data", {
   expect_setequal(names(output), expected.elements)
   expect_length(output$plots$tsne, 6)
 
+  expect_composed_plot_data(output$plots$tsne,
+    test_path("_plot-data", "Dual_Labeling", "chariou_duallabel.rds"))
+  expect_composed_plot_data(output$plots$densityHM,
+    test_path("_plot-data", "Dual_Labeling", "chariou_duallabelDensity.rds"))
+  expect_composed_plot_data(output$data$plot_table,
+    test_path("_plot-data", "Dual_Labeling", "chariou_dualtable.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawdualplot(output$plots$tsne),
@@ -76,6 +90,12 @@ test_that("Test Dual labeling NSCLC_Single Data", {
   expect_setequal(names(output), expected.elements)
   expect_length(output$plots$tsne, 6)
 
+  expect_composed_plot_data(output$plots$tsne,
+    test_path("_plot-data", "Dual_Labeling", "NSCLC_Single_duallabel.rds"))
+  expect_composed_plot_data(output$plots$densityHM,
+    test_path("_plot-data", "Dual_Labeling", "NSCLC_Single_duallabelDensity.rds"))
+  expect_composed_plot_data(output$data$plot_table,
+    test_path("_plot-data", "Dual_Labeling", "NSCLC_Single_dualtable.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawdualplot(output$plots$tsne),
@@ -99,6 +119,12 @@ test_that("Test Dual labeling NSCLC-multi Data", {
   expect_setequal(names(output), expected.elements)
   expect_length(output$plots$tsne, 6)
 
+  expect_composed_plot_data(output$plots$tsne,
+    test_path("_plot-data", "Dual_Labeling", "nsclc-multi_duallabel.rds"))
+  expect_composed_plot_data(output$plots$densityHM,
+    test_path("_plot-data", "Dual_Labeling", "nsclc-multi_duallabelDensity.rds"))
+  expect_composed_plot_data(output$data$plot_table,
+    test_path("_plot-data", "Dual_Labeling", "nsclc-multi_dualtable.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawdualplot(output$plots$tsne),
@@ -122,6 +148,12 @@ test_that("Test Dual labeling BRCA Data", {
   expect_setequal(names(output), expected.elements)
   expect_length(output$plots$tsne, 6)
 
+  expect_composed_plot_data(output$plots$tsne,
+    test_path("_plot-data", "Dual_Labeling", "brca_duallabel.rds"))
+  expect_composed_plot_data(output$plots$densityHM,
+    test_path("_plot-data", "Dual_Labeling", "brca_duallabelDensity.rds"))
+  expect_composed_plot_data(output$data$plot_table,
+    test_path("_plot-data", "Dual_Labeling", "brca_dualtable.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawdualplot(output$plots$tsne),

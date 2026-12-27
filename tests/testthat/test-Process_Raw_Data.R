@@ -28,6 +28,8 @@ for (data in c('TEC','Chariou','NSCLC_Multi','NSCLC_Single')) {
     expect_true(object.size(Raw.out$plots) > 0)
     
     
+    expect_composed_plot_data(Raw.out$plots$CombinedQC,
+      test_path("_plot-data", "Process_Raw_Data", paste0(data, "_Standard_CombinedQC.rds")))
     # Check for Identical files
     skip_on_ci()
     expect_snapshot_file(
@@ -67,6 +69,8 @@ for (data in c('BRCA')) {
     # plot slot contains data
     expect_true(object.size(Raw.out$plots) > 0)
 
+    expect_composed_plot_data(Raw.out$plots$CombinedQC,
+      test_path("_plot-data", "Process_Raw_Data", paste0(data, "_Standard_CombinedQC.rds")))
     # Check for Identical files
     skip_on_ci()
     expect_snapshot_file(
@@ -97,6 +101,8 @@ for (data in c('Chariou')) {
     expect_setequal(names(Raw.out$object), meta.table[[data.run$sample.name.column]])
     expect_false(any(names(Raw.out$object) %in% meta.table$Rename))
     expect_true("Rename" %in% colnames(Raw.out$object[[1]]@meta.data))
+    expect_composed_plot_data(Raw.out$plots$CombinedQC,
+      test_path("_plot-data", "Process_Raw_Data", "Chariou_BlankRename_CombinedQC.rds"))
 
   })
 
@@ -168,6 +174,8 @@ for (data in c('Chariou')) {
     # plot slot contains data
     expect_true(object.size(Raw.out$plots) > 0)
     
+    expect_composed_plot_data(Raw.out$plots$CombinedQC,
+      test_path("_plot-data", "Process_Raw_Data", "Chariou_Standard_CombinedQC.rds"))
     TCRmeta=c("ab_pair","cell_beta_seq_list","cell_beta_reads_list",
               "cell_unique_betas","cell_TRBV_list",
               "cell_TRBJ_list","cell_alpha_seq_list","cell_alpha_reads_list",
@@ -239,6 +247,8 @@ for (data in c('TEC')) {
     # plot slot contains data
     expect_true(object.size(Raw.out$plots) > 0)
     
+    expect_composed_plot_data(Raw.out$plots$CombinedQC,
+      test_path("_plot-data", "Process_Raw_Data", paste0(data, "_Regex_CombinedQC.rds")))
     # Check for Identical files
     skip_on_ci()
     expect_snapshot_file(

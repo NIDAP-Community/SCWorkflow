@@ -130,8 +130,11 @@ sure the package still passes R CMD check.
 ### Test fixtures
 
 Test datasets are published as versioned data assets in the
-[test-fixtures-v1 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v1).
+[test-fixtures-v3 release](https://github.com/NIDAP-Community/SCWorkflow/releases/tag/test-fixtures-v3).
 They are not tracked by Git or included in package source archives.
+The bundle includes four frozen celldex reference datasets for offline
+annotation tests. The Chariou raw files hold diverse T cell receptor data, 200
+cells per sample, for the Raw Data tests.
 
 Test fixtures are restored automatically when tests run. The first restore
 requires internet access and the `piggyback` test dependency; verified local
@@ -140,6 +143,58 @@ fixtures can be reused offline. Do not add fixture files or archives to Git.
 See the [advanced testing and CI guidance](copilot-instructions.md#test-fixture-releases)
 for fixture releases, offline setup, local Podman resources, and maintenance
 of pinned CI packages.
+
+### Figure tests
+
+Tests check a figure in two ways.
+
+- **Data check.** The test compares the data behind the figure with a small
+  saved file in `tests/testthat/_plot-data/`. These files are tracked in Git and
+  the check runs everywhere, including CI. Use `expect_plot_data()`,
+  `expect_composed_plot_data()`, `expect_plotly_plot_data()` or
+  `expect_heatmap_plot_data()`, which are defined in
+  `tests/testthat/helper-plot-data.R`.
+- **Image check.** The test draws the figure and compares it with an image in
+  `tests/testthat/_snaps/`. This lets you see a change to a figure by eye while
+  you work. The images are not tracked in Git and CI skips these checks. Put
+  `skip_on_ci()` after the data checks and any other expectations, then call
+  `expect_plot_images()` at the end of the test so the skip hides nothing else.
+
+To follow figure changes on your machine:
+
+1. On a branch you trust, such as an up to date `DEV`, run the tests once. Each
+   image is recorded as your baseline.
+2. After you change code, run the tests again. A figure that changed fails the
+   test and writes a file ending in `.new.png` next to its baseline.
+3. Look at the difference with `testthat::snapshot_review()`. If the change is
+   intended, keep it with `testthat::snapshot_accept()`.
+
+Images reflect your own package versions, so a difference can come from a
+different environment and not from your change. Delete the images in
+`tests/testthat/_snaps/` to record new baselines.
+
+#### Updating data baselines
+
+When you change a figure on purpose, its data check fails until you replace the
+saved file in `tests/testthat/_plot-data/`. To write the files instead of
+comparing, run the tests with `SCWORKFLOW_UPDATE_BASELINES=true`. Then review the
+changed files with `git diff --stat` and commit them.
+
+Make the baselines in the CI image, because they depend on the package versions
+there, and set the same math library settings that CI uses:
+
+```
+OPENBLAS_CORETYPE=Haswell
+OPENBLAS_NUM_THREADS=1
+OMP_NUM_THREADS=1
+```
+
+The tests that recompute a tSNE or UMAP need these settings. The math library
+picks a different kernel on different CPUs, and a different number of threads
+adds up numbers in a different order. The results differ by about 1e-14, and tSNE
+amplifies that into a visibly different figure. Without the settings, a baseline
+made on your machine can fail on CI, and so can a run with more threads. The CI
+workflows and `.github/scripts/check-r-package-podman.sh` set them for you.
 
 ### Commit and push your changes
 

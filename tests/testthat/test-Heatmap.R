@@ -6,6 +6,8 @@ test_that("Produce heatmap and return plot and filtered dataframe: TEC data",
   expect_type(output, "list")
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "TEC_heatmap.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                                  "TEC_heatmap.png")
@@ -23,6 +25,8 @@ test_that("Heatmap scaled vs unscaled", {
 
   expect_false(isTRUE(all.equal(a, b)))
 
+  expect_heatmap_plot_data(output2$plots,
+    test_path("_plot-data", "Heatmap", "TEC_heatmap_unscaled.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output2$plots),
                        "TEC_heatmap_unscaled.png")
@@ -383,6 +387,8 @@ test_that("Produce heatmap - Chariou data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "Chariou_heatmap.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                        "Chariou_heatmap.png")
@@ -396,6 +402,8 @@ test_that("Chariou with no additional protein/transcript annotations", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "Chariou_heatmap2.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                        "Chariou_heatmap2.png")
@@ -416,6 +424,8 @@ test_that("Produce heatmap - NSCLC_Single data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "NSCLC_Single_heatmap.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                        "NSCLC_Single_heatmap.png")
@@ -430,6 +440,8 @@ test_that("Produce heatmap with protein using NSCLC multi data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "nsclc-multi_heatmap.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                        "nsclc-multi_heatmap.png")
@@ -443,6 +455,8 @@ test_that("Produce heatmap with filtered dataframe - BRCA data", {
   expected.elements = c("plots", "data")
   expect_setequal(names(output), expected.elements)
 
+  expect_heatmap_plot_data(output$plots,
+    test_path("_plot-data", "Heatmap", "BRCA_heatmap.rds"))
   skip_on_ci()
   expect_snapshot_file(.drawHeatPng(output$plots),
                        "BRCA_heatmap.png")

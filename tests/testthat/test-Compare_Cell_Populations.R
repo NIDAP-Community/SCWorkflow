@@ -30,6 +30,10 @@ test_that("compareCellPopulations returns correct structure with TEC data", {
   expect_true("Clusters" %in% colnames(result$data))
   
   # Snapshot tests for plots and table
+  expect_plot_data(result$plots$Barplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "TEC_Standard_Barplot.rds"))
+  expect_plot_data(result$plots$Boxplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "TEC_Standard_Boxplot.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawCCPFig(result$plots$Barplot),
@@ -54,6 +58,10 @@ test_that("compareCellPopulations works with Chariou data", {
   expect_s3_class(result$plots$Barplot, "gg")
   expect_s3_class(result$plots$Boxplot, "gg")
 
+  expect_plot_data(result$plots$Barplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "Chariou_Standard_Barplot.rds"))
+  expect_plot_data(result$plots$Boxplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "Chariou_Standard_Boxplot.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawCCPFig(result$plots$Barplot),
@@ -74,6 +82,10 @@ test_that("compareCellPopulations works with NSCLC_Single annotated cell types",
   expect_s3_class(result$plots$Barplot, "gg")
   expect_s3_class(result$plots$Boxplot, "gg")
 
+  expect_plot_data(result$plots$Barplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "NSCLC_Single_Standard_Barplot.rds"))
+  expect_plot_data(result$plots$Boxplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "NSCLC_Single_Standard_Boxplot.rds"))
   skip_on_ci()
   # Note: NSCLC_Single has only one sample, which creates issues with alluvial flow visualization
   # Skip barplot snapshot for single-sample dataset
@@ -92,6 +104,10 @@ test_that("compareCellPopulations works with NSCLC multi data", {
   expect_s3_class(result$plots$Barplot, "gg")
   expect_s3_class(result$plots$Boxplot, "gg")
 
+  expect_plot_data(result$plots$Barplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "NSCLC_Standard_Barplot.rds"))
+  expect_plot_data(result$plots$Boxplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "NSCLC_Standard_Boxplot.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawCCPFig(result$plots$Barplot),
@@ -112,6 +128,10 @@ test_that("compareCellPopulations works with BRCA data", {
   expect_s3_class(result$plots$Barplot, "gg")
   expect_s3_class(result$plots$Boxplot, "gg")
 
+  expect_plot_data(result$plots$Barplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "BRCA_Standard_Barplot.rds"))
+  expect_plot_data(result$plots$Boxplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "BRCA_Standard_Boxplot.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawCCPFig(result$plots$Barplot),
@@ -135,6 +155,10 @@ test_that("compareCellPopulations works with Counts type on TEC data", {
   expect_s3_class(result$plots$Barplot, "gg")
   expect_s3_class(result$plots$Boxplot, "gg")
 
+  expect_plot_data(result$plots$Barplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "TEC_Counts_Barplot.rds"))
+  expect_plot_data(result$plots$Boxplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "TEC_Counts_Boxplot.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawCCPFig(result$plots$Barplot),
@@ -152,6 +176,10 @@ test_that("compareCellPopulations handles custom group order on Chariou", {
   expect_type(result, "list")
   expect_s3_class(result$plots$Barplot, "gg")
 
+  expect_plot_data(result$plots$Barplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "Chariou_CustomOrder_Barplot.rds"))
+  expect_plot_data(result$plots$Boxplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "Chariou_CustomOrder_Boxplot.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawCCPFig(result$plots$Barplot),
@@ -170,6 +198,10 @@ test_that("compareCellPopulations handles custom wrap.ncols on NSCLC_Single", {
   expect_s3_class(result$plots$Barplot, "gg")
   expect_s3_class(result$plots$Boxplot, "gg")
 
+  expect_plot_data(result$plots$Barplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "NSCLC_Single_CustomWrap_Barplot.rds"))
+  expect_plot_data(result$plots$Boxplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "NSCLC_Single_CustomWrap_Boxplot.rds"))
   skip_on_ci()
   expect_snapshot_file(
     .drawCCPFig(result$plots$Boxplot),
@@ -219,5 +251,9 @@ test_that("compareCellPopulations table contains expected columns on BRCA", {
   # Check for _CellCounts and _Percent suffixed columns
   expect_true(any(grepl("_CellCounts$", colnames(result$data))))
   expect_true(any(grepl("_Percent$", colnames(result$data))))
+  expect_plot_data(result$plots$Barplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "BRCA_Table_Barplot.rds"))
+  expect_plot_data(result$plots$Boxplot,
+                   test_path("_plot-data", "Compare_Cell_Populations", "BRCA_Table_Boxplot.rds"))
 })
 
